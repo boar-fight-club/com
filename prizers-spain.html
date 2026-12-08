@@ -8,11 +8,12 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --bg-color: #121212;
-            --card-bg: #1c1c1c;
-            --border-color: #333333;
+            --bg-color: #11161f;
+            --card-bg: #18202c;
+            --border-color: #2b384e;
+            --ice-accent: #8fd3ff;
             --text-main: #ffffff;
-            --text-muted: #aaaaaa;
+            --text-muted: #b3c0d4;
         }
 
         * {
@@ -30,9 +31,21 @@
             flex-direction: column;
         }
 
+        .snow-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .winter-tree {
+            color: #34d399;
+        }
+
         header {
-            background: rgba(18, 18, 18, 0.95);
-            backdrop-filter: blur(10px);
+            background: #101621;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -52,7 +65,7 @@
             padding: 8px 16px;
             border-radius: 4px;
             border: 1px solid var(--border-color);
-            transition: background 0.2s;
+            transition: background 0.2s, transform 0.2s, border-color 0.2s;
             display: inline-flex;
             align-items: center;
             gap: 8px;
@@ -60,7 +73,9 @@
         }
 
         .back-btn:hover {
-            background: rgba(255, 255, 255, 0.2);
+            background: rgba(143, 211, 255, 0.16);
+            border-color: var(--ice-accent);
+            transform: translateY(-2px);
         }
 
         .gallery-container {
@@ -78,6 +93,10 @@
             margin-bottom: 10px;
             text-align: center;
             letter-spacing: 1px;
+        }
+
+        h1 span {
+            color: var(--text-muted);
         }
 
         p.subtitle {
@@ -98,12 +117,12 @@
             border: 1px solid var(--border-color);
             border-radius: 8px;
             overflow: hidden;
-            transition: transform 0.3s, border-color 0.3s;
+            transition: transform 0.2s, border-color 0.2s;
         }
 
         .gallery-item:hover {
-            transform: translateY(-5px);
-            border-color: #666;
+            transform: translateY(-4px);
+            border-color: var(--ice-accent);
         }
 
         .gallery-item a {
@@ -122,7 +141,7 @@
         }
 
         .gallery-item a:hover .gallery-img {
-            opacity: 0.9;
+            opacity: 0.92;
         }
 
         .gallery-info {
@@ -136,11 +155,11 @@
         }
 
         footer {
-            background: #080808;
+            background: #0a0e16;
             padding: 25px 20px;
             text-align: center;
             border-top: 1px solid var(--border-color);
-            color: #777;
+            color: #8a99b0;
             font-size: 13px;
             margin-top: 60px;
         }
@@ -151,68 +170,114 @@
             }
         }
     </style>
-</head>
-<body>
+    </head>
+    <body>
+
+    <canvas class="snow-canvas" id="snowCanvas" aria-hidden="true"></canvas>
 
     <header>
         <a href="gallery-spain.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Назад до галереї</a>
-        <div style="font-weight: 800; text-transform: uppercase; letter-spacing: 1px; font-size: 14px;">Boar Fight Club</div>
+        <div style="font-weight: 800; text-transform: uppercase; letter-spacing: 1px; font-size: 14px;"><i class="fa-solid fa-tree winter-tree"></i> Boar Fight Club <i class="fa-solid fa-snowflake" style="color:#8fd3ff;"></i></div>
     </header>
 
     <div class="gallery-container">
-        <h1>Наші <span>призери</span></h1>
+        <h1><i class="fa-solid fa-tree winter-tree"></i> Наші <span>призери</span> <i class="fa-solid fa-tree winter-tree"></i></h1>
         <p class="subtitle">Чемпіонат Світу ІСКА — індивідуальні фото наших спортсменів</p>
 
         <div class="gallery-grid">
             <div class="gallery-item">
-                <a href="https://i.postimg.cc/c4MTrTXb/IMG-1117.avif" target="_blank">
-                    <img src="https://i.postimg.cc/c4MTrTXb/IMG-1117.avif" alt="Ім'я Прізвище" class="gallery-img">
+                <a href="https://i.postimg.cc/c4MTrTXb/IMG-1117.avif">
+                    <img src="https://i.postimg.cc/c4MTrTXb/IMG-1117.avif" alt="Старцева Дар'я" class="gallery-img">
                 </a>
                 <div class="gallery-info">Старцева Дар'я</div>
             </div>
 
             <div class="gallery-item">
-                <a href="https://i.postimg.cc/7PJWY3vk/IMG-1122.avif" target="_blank">
-                    <img src="https://i.postimg.cc/7PJWY3vk/IMG-1122.avif" alt="Ім'я Прізвище" class="gallery-img">
+                <a href="https://i.postimg.cc/7PJWY3vk/IMG-1122.avif">
+                    <img src="https://i.postimg.cc/7PJWY3vk/IMG-1122.avif" alt="Маркевич Дмитро" class="gallery-img">
                 </a>
                 <div class="gallery-info">Маркевич Дмитро</div>
             </div>
 
             <div class="gallery-item">
-                <a href="https://i.postimg.cc/pdgK0ns0/IMG-1123.avif" target="_blank">
-                    <img src="https://i.postimg.cc/pdgK0ns0/IMG-1123.avif" alt="Ім'я Прізвище" class="gallery-img">
+                <a href="https://i.postimg.cc/pdgK0ns0/IMG-1123.avif">
+                    <img src="https://i.postimg.cc/pdgK0ns0/IMG-1123.avif" alt="Коновалов Кирило" class="gallery-img">
                 </a>
                 <div class="gallery-info">Коновалов Кирило</div>
             </div>
 
             <div class="gallery-item">
-                <a href="https://i.postimg.cc/y65CL6KV/IMG-1120.avif" target="_blank">
-                    <img src="https://i.postimg.cc/y65CL6KV/IMG-1120.avif" alt="Ім'я Прізвище" class="gallery-img">
+                <a href="https://i.postimg.cc/y65CL6KV/IMG-1120.avif">
+                    <img src="https://i.postimg.cc/y65CL6KV/IMG-1120.avif" alt="Волянський Артем" class="gallery-img">
                 </a>
                 <div class="gallery-info">Волянський Артем</div>
             </div>
 
-
             <div class="gallery-item">
-                <a href="https://i.postimg.cc/GpJbfWQ7/IMG-1127.avif" target="_blank">
-                    <img src="https://i.postimg.cc/GpJbfWQ7/IMG-1127.avif" alt="Ім'я Прізвище" class="gallery-img">
+                <a href="https://i.postimg.cc/GpJbfWQ7/IMG-1127.avif">
+                    <img src="https://i.postimg.cc/GpJbfWQ7/IMG-1127.avif" alt="Файзуліна Дарина" class="gallery-img">
                 </a>
                 <div class="gallery-info">Файзуліна Дарина</div>
             </div>
 
             <div class="gallery-item">
-                <a href="https://i.postimg.cc/yNhGBB2B/IMG-1126.avif" target="_blank">
-                    <img src="https://i.postimg.cc/yNhGBB2B/IMG-1126.avif" alt="Ім'я Прізвище" class="gallery-img">
+                <a href="https://i.postimg.cc/yNhGBB2B/IMG-1126.avif">
+                    <img src="https://i.postimg.cc/yNhGBB2B/IMG-1126.avif" alt="Хрипунов Дмитро" class="gallery-img">
                 </a>
                 <div class="gallery-info">Хрипунов Дмитро</div>
             </div>
-
         </div>
     </div>
 
     <footer>
         <p>© 2026 Boar Fight Club. Всі права захищені.</p>
     </footer>
+
+    <script>
+        (function initLightSnow() {
+            const canvas = document.getElementById('snowCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            const flakes = Array.from({ length: 28 }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: 1.5 + Math.random() * 2.2,
+                vy: (0.5 + Math.random() * 0.9) * 1.35,
+                vx: ((Math.random() - 0.5) * 0.4) * 1.15
+            }));
+
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+                ctx.fillStyle = 'rgba(224, 244, 255, 0.72)';
+                ctx.beginPath();
+                for (let i = 0; i < flakes.length; i++) {
+                    const f = flakes[i];
+                    ctx.moveTo(f.x, f.y);
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    f.y += f.vy;
+                    f.x += f.vx;
+                    if (f.y > height) {
+                        f.y = -5;
+                        f.x = Math.random() * width;
+                    }
+                    if (f.x > width) f.x = 0;
+                    if (f.x < 0) f.x = width;
+                }
+                ctx.fill();
+                requestAnimationFrame(draw);
+            }
+
+            draw();
+        })();
+    </script>
 
 </body>
 </html>
