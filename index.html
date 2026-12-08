@@ -41,6 +41,7 @@
 
         html {
             scroll-behavior: smooth;
+            overflow-x: hidden;
         }
 
         body {
@@ -48,6 +49,14 @@
             background-color: var(--bg-color);
             color: var(--text-main);
             line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .nowrap-icon {
+            display: inline-flex;
+            align-items: center;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .snow-canvas {
@@ -67,22 +76,25 @@
             margin-top: 76px;
             background: #172233;
             border-bottom: 1px solid var(--border-color);
-            padding: 9px 20px;
+            padding: 9px 16px;
             text-align: center;
             font-size: 12px;
             font-weight: 700;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.5px;
             color: #dff2ff;
+            line-height: 1.5;
         }
 
         .frost-banner i.fa-tree {
             color: #34d399;
-            margin: 0 6px;
+            margin: 0 5px;
+            white-space: nowrap;
         }
 
         .frost-banner i.fa-snowflake {
             color: var(--ice-accent);
-            margin: 0 6px;
+            margin: 0 5px;
+            white-space: nowrap;
         }
 
         header {
@@ -103,6 +115,7 @@
             display: flex;
             align-items: center;
             gap: 12px;
+            min-width: 0;
         }
 
         .logo-img {
@@ -112,6 +125,7 @@
             object-fit: cover;
             border: 2px solid #cbeaff;
             background: #000;
+            flex-shrink: 0;
         }
 
         .logo {
@@ -120,9 +134,10 @@
             color: var(--text-main);
             text-transform: uppercase;
             letter-spacing: 1px;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 6px;
+            white-space: nowrap;
         }
 
         .logo span {
@@ -166,15 +181,17 @@
         .hero-badge {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
+            flex-wrap: wrap;
             background: rgba(143, 211, 255, 0.12);
             border: 1px solid rgba(143, 211, 255, 0.32);
-            padding: 7px 18px;
+            padding: 8px 18px;
             border-radius: 20px;
             font-size: 13px;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.2px;
             margin-bottom: 20px;
             color: #e6f5ff;
         }
@@ -249,10 +266,14 @@
         .hero-feature-card {
             background: rgba(24, 34, 49, 0.88);
             border: 1px solid var(--border-color);
-            padding: 20px;
+            padding: 22px 20px;
             border-radius: 8px;
-            text-align: left;
+            text-align: center;
             transition: transform 0.2s, border-color 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
         }
 
         .hero-feature-card:hover {
@@ -263,17 +284,20 @@
         .hero-feature-card h4 {
             font-size: 16px;
             font-weight: 800;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
             text-transform: uppercase;
-            display: flex;
+            display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
+            white-space: nowrap;
         }
 
         .hero-feature-card p {
             font-size: 13px;
             color: var(--text-muted);
             margin: 0;
+            text-align: center;
         }
 
         section {
@@ -293,8 +317,15 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
+            gap: 10px;
             flex-wrap: wrap;
+        }
+
+        .section-title .title-text {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
         }
 
         .section-title span {
@@ -514,7 +545,7 @@
         .trainer-details h3 {
             font-size: 28px;
             font-weight: 900;
-            margin-bottom: 5px;
+            margin-bottom: 8px;
         }
 
         .trainer-details .role-badge {
@@ -522,24 +553,24 @@
             background: rgba(143, 211, 255, 0.14);
             border: 1px solid rgba(143, 211, 255, 0.3);
             color: #e4f4ff;
-            padding: 4px 12px;
+            padding: 5px 12px;
             font-size: 12px;
             font-weight: 700;
             text-transform: uppercase;
             border-radius: 4px;
-            margin-bottom: 20px;
-            letter-spacing: 1px;
+            margin-bottom: 18px;
+            letter-spacing: 0.8px;
         }
 
         .trainer-details p {
             color: var(--text-muted);
             font-size: 14px;
-            margin-bottom: 15px;
+            margin-bottom: 14px;
         }
 
         .trainer-details ul {
             list-style: none;
-            margin-top: 15px;
+            margin-top: 12px;
         }
 
         .trainer-details ul li {
@@ -565,6 +596,7 @@
             align-items: start;
             margin-bottom: 40px;
             scroll-margin-top: 100px;
+            width: 100%;
         }
 
         .price-card {
@@ -572,6 +604,8 @@
             border: 1px solid var(--border-color);
             border-radius: 10px;
             padding: 30px;
+            width: 100%;
+            min-width: 0;
         }
 
         .price-card h3 {
@@ -601,6 +635,7 @@
         .price-row span:first-child {
             color: var(--text-muted);
             font-weight: 600;
+            min-width: 0;
         }
 
         .price-row span:last-child {
@@ -608,6 +643,7 @@
             color: #fff;
             font-size: 16px;
             white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .other-trainers-list {
@@ -615,7 +651,7 @@
             border: 1px solid var(--border-color);
             border-radius: 6px;
             padding: 14px 16px;
-            margin-top: 10px;
+            margin-top: 12px;
         }
 
         .other-trainers-title {
@@ -656,7 +692,7 @@
 
         .schedule-grid-days {
             display: grid;
-            grid-template-columns: repeat(2, 1fr); 
+            grid-template-columns: repeat(2, 1fr);
             gap: 30px;
             width: 100%;
         }
@@ -668,11 +704,12 @@
             padding: 25px;
             box-sizing: border-box;
             width: 100%;
+            min-width: 0;
         }
 
         .schedule-day-box.full-span-center {
             grid-column: 1 / -1;
-            max-width: 500px; 
+            max-width: 540px;
             margin: 0 auto;
             width: 100%;
         }
@@ -683,7 +720,7 @@
             color: #0e1622;
             background: #e6f5ff;
             padding: 10px 15px;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             border-radius: 4px;
             text-transform: uppercase;
             letter-spacing: 1.5px;
@@ -691,12 +728,12 @@
         }
 
         .schedule-item {
-            display: flex;
-            justify-content: space-between;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
             align-items: center;
             padding: 12px 0;
             border-bottom: 1px solid rgba(255,255,255,0.06);
-            gap: 10px;
+            gap: 12px;
         }
 
         .schedule-item:last-child {
@@ -715,11 +752,11 @@
         }
 
         .sched-info {
-            flex-grow: 1;
             font-weight: 600;
             font-size: 14px;
             color: #e2ecf8;
             text-align: left;
+            min-width: 0;
         }
 
         .sched-trainer {
@@ -784,6 +821,11 @@
             margin-bottom: 15px;
             text-transform: uppercase;
             letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         .footer-content h2 span {
@@ -824,15 +866,22 @@
         }
 
         .footer-socials {
-            display: flex;
-            gap: 15px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 260px));
+            gap: 14px;
             justify-content: center;
-            flex-wrap: wrap;
-            margin-bottom: 40px;
+            margin: 0 auto 40px;
+            max-width: 560px;
+        }
+
+        .footer-socials .btn-instagram {
+            grid-column: 1 / -1;
+            justify-self: center;
+            min-width: 260px;
         }
 
         .social-btn {
-            padding: 14px 28px;
+            padding: 14px 24px;
             font-weight: 800;
             text-transform: uppercase;
             text-decoration: none;
@@ -841,9 +890,11 @@
             letter-spacing: 1px;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 10px;
             color: #ffffff;
             font-size: 14px;
+            white-space: nowrap;
         }
 
         .social-btn:hover {
@@ -872,19 +923,19 @@
             font-size: 13px;
         }
 
-        .footer-author {
-            margin-top: 8px;
-            color: #a9b8cf;
-            font-size: 12px;
-        }
-
         @media (max-width: 950px) {
-            .prices-container, .about-grid, .achievements-card, .trainer-profile-grid, .hero-features, .directions-grid {
+            .prices-container,
+            .about-grid,
+            .achievements-card,
+            .trainer-profile-grid,
+            .hero-features,
+            .directions-grid {
                 grid-template-columns: 1fr;
             }
-            
+
             .schedule-grid-days {
                 grid-template-columns: 1fr;
+                gap: 18px;
             }
 
             .schedule-day-box.full-span-center {
@@ -893,23 +944,90 @@
             }
 
             .schedule-standalone-card {
-                padding: 15px;
+                padding: 14px;
             }
 
             .schedule-day-box {
-                padding: 15px;
+                padding: 14px;
+            }
+
+            .schedule-item {
+                grid-template-columns: auto 1fr;
+                row-gap: 4px;
+                column-gap: 10px;
+                padding: 10px 0;
+            }
+
+            .sched-trainer {
+                grid-column: 2;
+                text-align: left;
+                font-size: 12px;
+                white-space: normal;
+            }
+
+            .price-card,
+            .price-conditions,
+            .trainer-profile-section,
+            .achievements-card {
+                padding: 20px 16px;
+            }
+
+            .price-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 6px;
+                padding: 12px 0;
+            }
+
+            .price-row span:last-child {
+                font-size: 15px;
             }
 
             .hero h1 {
-                font-size: 36px;
+                font-size: 34px;
+                letter-spacing: 1px;
+            }
+
+            .section-title {
+                font-size: 26px;
+            }
+
+            header {
+                padding: 12px 16px;
+            }
+
+            .logo {
+                font-size: 15px;
             }
 
             .frost-banner {
-                margin-top: 74px;
+                margin-top: 70px;
+                font-size: 11px;
             }
 
             .hero {
-                padding-top: 55px;
+                padding-top: 45px;
+            }
+
+            .trainer-big-img {
+                height: 300px;
+            }
+
+            .footer-socials {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+                max-width: 100%;
+            }
+
+            .footer-socials .btn-instagram {
+                min-width: 0;
+                width: 100%;
+            }
+
+            .social-btn {
+                padding: 13px 12px;
+                font-size: 12px;
+                letter-spacing: 0.5px;
             }
 
             nav {
@@ -925,7 +1043,7 @@
     <header>
         <div class="logo-container">
             <img src="https://i.postimg.cc/7Z3hNXgL/photo-2026-09-21-12-42-53.jpg" alt="Boar Logo" class="logo-img">
-            <div class="logo">Boar <span>Fight Club</span> <i class="fa-solid fa-snowflake" style="color:#8fd3ff; font-size:14px;"></i></div>
+            <div class="logo">Boar <span>Fight Club</span> <i class="fa-solid fa-snowflake nowrap-icon" style="color:#8fd3ff; font-size:14px;"></i></div>
         </div>
         <nav>
             <a href="#about">Про клуб</a>
@@ -939,16 +1057,12 @@
     </header>
 
     <div class="frost-banner">
-        <i class="fa-solid fa-snowflake"></i>
-        Зимовий сезон тренувань у Харкові • Теплі зали та сильний характер
-        <i class="fa-solid fa-tree"></i>
+        <i class="fa-solid fa-snowflake"></i>Зимовий сезон тренувань у Харкові • Теплі зали та сильний характер<i class="fa-solid fa-tree"></i>
     </div>
 
     <section class="hero">
         <div class="hero-badge">
-            <i class="fa-solid fa-tree winter-tree"></i>
-            Харків • Стадіон Металіст • Вул. Римарська 9
-            <i class="fa-solid fa-tree winter-tree"></i>
+            <i class="fa-solid fa-tree winter-tree"></i>Харків • Стадіон Металіст • Вул. Римарська, 9<i class="fa-solid fa-tree winter-tree"></i>
         </div>
         <h1>Територія сильних характером у <span>Boar Fight Club</span></h1>
         <p>Професійний клуб єдиноборств у Харкові. Розвивай фізичну силу, стійкість та техніку під керівництвом досвідчених наставників у двох локаціях міста.</p>
@@ -961,7 +1075,7 @@
 
         <div class="hero-features">
             <div class="hero-feature-card">
-                <h4><i class="fa-solid fa-snowflake" style="color:#8fd3ff;"></i> Профі-тренери</h4>
+                <h4><i class="fa-solid fa-snowflake" style="color:#8fd3ff;"></i> Проф-тренери</h4>
                 <p>Титуловані спортсмени та діючі бійці з великим досвідом.</p>
             </div>
             <div class="hero-feature-card">
@@ -977,9 +1091,9 @@
 
     <section id="about">
         <h2 class="section-title">
-            <i class="fa-solid fa-tree winter-tree"></i>
-            <span>Про наш <span>клуб</span></span>
-            <i class="fa-solid fa-tree winter-tree"></i>
+            <i class="fa-solid fa-tree winter-tree nowrap-icon"></i>
+            <span class="title-text">Про наш <span>клуб</span></span>
+            <i class="fa-solid fa-tree winter-tree nowrap-icon"></i>
         </h2>
         <div class="about-grid">
             <div class="about-text">
@@ -993,9 +1107,9 @@
 
     <section id="achievements" style="background: #141a24;">
         <h2 class="section-title">
-            <i class="fa-solid fa-snowflake" style="color:#8fd3ff; font-size:26px;"></i>
-            <span>Наші <span>досягнення</span></span>
-            <i class="fa-solid fa-snowflake" style="color:#8fd3ff; font-size:26px;"></i>
+            <i class="fa-solid fa-snowflake nowrap-icon" style="color:#8fd3ff; font-size:26px;"></i>
+            <span class="title-text">Наші <span>досягнення</span></span>
+            <i class="fa-solid fa-snowflake nowrap-icon" style="color:#8fd3ff; font-size:26px;"></i>
         </h2>
 
         <div class="achievements-card">
@@ -1012,7 +1126,7 @@
                     <li><strong>Хрипунов Дмитро</strong> — 🥉</li>
                 </ul>
 
-                <p style="margin-top: 15px;">У напружених поєдинках з бійцями зі всієї планети, наші спортсмени вибороли свої світові нагороди, гідно представивши клуб та країну на міжнародному рівні.</p>
+                <p style="margin-top: 15px;">У напружених поєдинках з бійцями зі всієї планети наші спортсмени вибороли світові нагороди, гідно представивши клуб та країну на міжнародному рівні.</p>
                 <p>Цей тріумф на Чемпіонаті Світу став яскравим підтвердженням високого класу нашої команди, потужної підготовки та незламного характеру!</p>
             </div>
             <div class="achievements-media" style="background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.5)), url('https://i.postimg.cc/HkCHJ3Kh/IMG-1130.avif') center/cover no-repeat !important;">
@@ -1029,14 +1143,14 @@
                 <ul class="achievements-list">
                     <li><strong>Старцева Дар'я</strong> — 🥇🥇🥇</li>
                     <li><strong>Маркевич Дмитро</strong> — 🥇🥈🥉</li>
-                    <li><strong>Коновалов Кирило</strong> — 🥈🥈</li>
+                    <li><strong>Коновалов Кирило</strong> — 🥈🥈🥉</li>
                     <li><strong>Файзуліна Дарина</strong> — 🥉🥉</li>
                     <li><strong>Хрипунов Дмитро</strong> — 🥉</li>
                     <li><strong>Волянський Артем</strong> — 🥉🥉</li>
                 </ul>
 
                 <p style="margin-top: 15px;">У напружених поєдинках наші спортсмени вибороли престижні чемпіонські пояси та нагороди, гідно представивши клуб на європейському рівні.</p>
-                <p>Цей блискучий результат став офіційним <strong>пропуском на Чемпіонат Світу</strong>. Наразі команда веде потужну та інтенсивну підготовку до світової першості, щоб підняти прапор клубу ще вище!</p>
+                <p>Цей блискучий результат став офіційним <strong>пропуском на Чемпіонат Світу</strong>. Команда продовжує системну підготовку до міжнародних стартів, щоб підняти прапор клубу ще вище!</p>
             </div>
             <div class="achievements-media">
                 <span style="font-weight: 700; text-transform: uppercase; font-size: 13px; letter-spacing: 1px;">Чемпіонат Європи ІСКА</span>
@@ -1047,9 +1161,9 @@
 
     <section id="directions">
         <h2 class="section-title">
-            <i class="fa-solid fa-tree winter-tree"></i>
-            <span>Наші <span>напрямки</span></span>
-            <i class="fa-solid fa-tree winter-tree"></i>
+            <i class="fa-solid fa-tree winter-tree nowrap-icon"></i>
+            <span class="title-text">Наші <span>напрямки</span></span>
+            <i class="fa-solid fa-tree winter-tree nowrap-icon"></i>
         </h2>
         <p style="text-align: center; color: var(--text-muted); margin-top: -30px; margin-bottom: 40px; font-size: 14px;">Оберіть напрямок, щоб плавно перейти до профільних тренерів:</p>
         
@@ -1074,7 +1188,7 @@
                 Бразильське Джіу-Джитсу
                 <span>Максим Білько</span>
             </a>
-            <a href="#trainer-anna" class="direction-card">
+            <a href="#trainer-darina" class="direction-card">
                 Фітбоксинг
                 <span>Дарина Файзуліна та Вікторія</span>
             </a>
@@ -1083,9 +1197,9 @@
 
     <section id="trainers" style="background: #141a24;">
         <h2 class="section-title">
-            <i class="fa-solid fa-snowflake" style="color:#8fd3ff; font-size:26px;"></i>
-            <span>Наші <span>Тренери</span></span>
-            <i class="fa-solid fa-snowflake" style="color:#8fd3ff; font-size:26px;"></i>
+            <i class="fa-solid fa-snowflake nowrap-icon" style="color:#8fd3ff; font-size:26px;"></i>
+            <span class="title-text">Наші <span>Тренери</span></span>
+            <i class="fa-solid fa-snowflake nowrap-icon" style="color:#8fd3ff; font-size:26px;"></i>
         </h2>
 
         <div class="trainer-profile-section" id="trainer-igor">
@@ -1094,10 +1208,10 @@
                 <div class="trainer-details">
                     <h3>Ігор Кавиршин</h3>
                     <div class="role-badge">Кікбоксинг • Засновник клубу</div>
-                    <p>Відомий український спортсмен, засновник та ідейний натхненник клубу Boar Fight Club. Людина, яка присвятила життя розвитковий бойових мистецтв.</p>
+                    <p>Відомий український спортсмен, засновник та ідейний натхненник клубу Boar Fight Club — людина, яка присвятила життя розвитку бойових мистецтв і вихованню сильного покоління бійців.</p>
                     <ul>
                         <li><strong>Досягнення:</strong> Чемпіон Європи, призер Чемпіонату світу з карате, багаторазовий чемпіон України з кікбоксингу.</li>
-                        <li><strong>Школа:</strong> Переймав досвід під керівництвом визнаних майстрів старої школи.</li>
+                        <li><strong>Школа:</strong> Переймав досвід під керівництвом визнаних майстрів класичної школи єдиноборств.</li>
                         <li><strong>Регалії:</strong> Віце-президент Федерації кікбоксингу ISKA у Харківській області, тренер збірної України з кікбоксингу (тренер-викладач 1-ї категорії).</li>
                     </ul>
                 </div>
@@ -1110,11 +1224,11 @@
                 <div class="trainer-details">
                     <h3>Анна Кавиршина</h3>
                     <div class="role-badge">Бокс / Кікбоксинг / Жіноча самооборона</div>
-                    <p>Професійний тренер із боксу та кікбоксингу, експерт із функціонального та силового розвитку для кожного.</p>
+                    <p>Професійна тренерка з боксу та кікбоксингу, фахівчиня з функціонального й силового розвитку для спортсменів різного рівня підготовки.</p>
                     <ul>
                         <li><strong>Підхід:</strong> Формування правильної техніки ударів, розвиток витривалості, координації та впевненості у власних силах.</li>
-                        <li><strong>Спеціалізація:</strong> Робота з новачками, постановка багатства рухів у ринзі та ефективні програми жіночої самооборони.</li>
-                        <li><strong>Атмосфера:</strong> Заняття проходять динамічно, з максимальною увагою до деталей та технічної безпеки.</li>
+                        <li><strong>Спеціалізація:</strong> Робота з новачками, постановка різноманіття рухів у ринзі та ефективні програми жіночої самооборони.</li>
+                        <li><strong>Атмосфера:</strong> Тренування проходять динамічно, з максимальною увагою до деталей та технічної безпеки.</li>
                     </ul>
                 </div>
             </div>
@@ -1125,12 +1239,12 @@
                 <div class="trainer-big-img" style="background-image: url('https://i.postimg.cc/PxygqnbL/IMG-20260921-114758-783.jpg');"></div>
                 <div class="trainer-details">
                     <h3>Артем Волянський</h3>
-                    <div class="role-badge">Тренер єдиноборств • Нове ім'я в клубi</div>
-                    <p>Молодий і амбітний тренер, який розпочинає свій яскравий шлях у клубі та відкриває набір у свою першу тренувальну групу.</p>
+                    <div class="role-badge">Кікбоксинг / Бокс • Тренер клубу</div>
+                    <p>Молодий та амбітний тренер, який впевнено розвивається в команді клубу та веде тренувальні групи дітей, юніорів і дорослих.</p>
                     <ul>
-                        <li><strong>Програма тренувань:</strong> Комплексна підготовка, що ідеально поєднує вивчення ударної техніки, розвиток фізичних кондицій та загартування бійцівського характеру.</li>
-                        <li><strong>Розклад занять:</strong> Понеділок, середа, п'ятниця о 16:00.</li>
-                        <li><strong>Ціль:</strong> Побудувати міцну базу з нуля, дати мотивацію та правильний старт кожному учню.</li>
+                        <li><strong>Програма тренувань:</strong> Комплексна підготовка, що поєднує вивчення ударної техніки, розвиток фізичних кондицій та загартування бійцівського характеру.</li>
+                        <li><strong>Розклад занять:</strong> Понеділок, середа, п'ятниця (стадіон «Металіст») та вівторок, четвер, субота (вул. Римарська, 9).</li>
+                        <li><strong>Ціль:</strong> Побудувати міцну базу з нуля, підтримати мотивацію та дати правильний старт кожному учню.</li>
                     </ul>
                 </div>
             </div>
@@ -1141,12 +1255,12 @@
                 <div class="trainer-big-img" style="background-image: url('https://i.postimg.cc/wvSrYFYR/IMG-20260921-225026-731.jpg');"></div>
                 <div class="trainer-details">
                     <h3>Дарина Файзуліна</h3>
-                    <div class="role-badge">Кікбоксинг / Фітбоксинг • Нове ім'я в клубі</div>
-                    <p>Амбітна та енергійна тренерка, яка приєдналася до команди Boar Fight Club і допомагає дівчатам та жінкам опановувати навички самозахисту.</p>
+                    <div class="role-badge">Кікбоксинг / Фітбоксинг • Тренерка клубу</div>
+                    <p>Амбітна та енергійна тренерка команди Boar Fight Club, яка допомагає дівчатам та жінкам опановувати практичні навички самозахисту та підтримувати чудову фізичну форму.</p>
                     <ul>
                         <li><strong>Спрямованість:</strong> Ефективні програми жіночої самооборони, розвиток впевненості у власних силах, координації та базової ударної техніки з кікбоксингу.</li>
-                        <li><strong>Підхід:</strong> Комфортна та безпечна атмосфера на тренуваннях, індивідуальний підхід до кожної учениці незалежно від рівня підготовки.</li>
-                        <li><strong>Ціль:</strong> Навчити швидко та правильно реагувати в небезпечних ситуаціях, покращити фізичну форму й витривалість.</li>
+                        <li><strong>Підхід:</strong> Комфортна й підтримувальна атмосфера на тренуваннях та уважний підхід до кожної учениці незалежно від початкового рівня.</li>
+                        <li><strong>Ціль:</strong> Навчити впевнено реагувати в небезпечних ситуаціях, зміцнити тіло та підвищити витривалість.</li>
                     </ul>
                 </div>
             </div>
@@ -1158,7 +1272,7 @@
                 <div class="trainer-details">
                     <h3>Олександр Чурсін</h3>
                     <div class="role-badge">Муай-Тай (Тайський бокс)</div>
-                    <p>Досвідчений наставник із тайського боксу. Знає все про жорстку ударну школу та ефективне ведення бою на ближній і дальніх дистанціях.</p>
+                    <p>Досвідчений наставник із тайського боксу, який чудово знає жорстку ударну школу та тонкощі ведення бою на ближній і дальній дистанціях.</p>
                     <ul>
                         <li><strong>Техніка:</strong> Постановка потужних ударів руками, ногами, ліктями та колінами, а також впевнена робота в клінчі.</li>
                         <li><strong>Розвиток:</strong> Виховання вибухової сили, ментальної стійкості та залізної дисципліни.</li>
@@ -1172,11 +1286,11 @@
                 <div class="trainer-big-img" style="background-image: url('https://i.postimg.cc/bvwWxsRv/IMG-20260921-210126-038.jpg');"></div>
                 <div class="trainer-details">
                     <h3>Віталій Ярмак</h3>
-                    <div class="role-badge">ММА (Змішані єдиноборства)</div>
-                    <p>Діючий професійний спортсмен та тренер зі змішаних єдиноборств. Знає про ММА зсередини на найвищому рівні.</p>
+                    <div class="role-badge">ММА / Грепплінг</div>
+                    <p>Діючий спортсмен та тренер зі змішаних єдиноборств і грепплінгу, який розуміє специфіку поєдинків зсередини на високому змагальному рівні.</p>
                     <ul>
-                        <li><strong>Спеціалізація:</strong> Поєднання ударної техніки в стійці з борцівською роботою в партері та переводами.</li>
-                        <li><strong>Підхід:</strong> Розвиток бійцівського IQ, швидкого прийняття рішень у нестандартних ситуаціях та витривалості.</li>
+                        <li><strong>Спеціалізація:</strong> Поєднання ударної техніки у стійці з борцівською роботою в партері, контролем та переводами.</li>
+                        <li><strong>Підхід:</strong> Розвиток бійцівського IQ, швидкого прийняття рішень у нестандартних ситуаціях та функціональної витривалості.</li>
                     </ul>
                 </div>
             </div>
@@ -1188,10 +1302,10 @@
                 <div class="trainer-details">
                     <h3>Богдан Татарчук</h3>
                     <div class="role-badge">Класичний Бокс</div>
-                    <p>Тренер із класичного боксу, який приділяє особливу увагу академічній школі, швидкій роботі ніг та чистоті ударів.</p>
+                    <p>Тренер із класичного боксу, який приділяє особливу увагу базовій школі, роботі на ногах, точності та чистоті виконання ударів.</p>
                     <ul>
                         <li><strong>Особливості:</strong> Швидкість рук, захисна техніка, робота на лапах і мішках, розвиток тактичного мислення в рингу.</li>
-                        <li><strong>Результат:</strong> Впевнена та чітка біомеханіка рухів для кожного вихованця.</li>
+                        <li><strong>Результат:</strong> Впевнена, збалансована біомеханіка рухів для кожного спортсмена.</li>
                     </ul>
                 </div>
             </div>
@@ -1203,10 +1317,10 @@
                 <div class="trainer-details">
                     <h3>Віталій Татарчук</h3>
                     <div class="role-badge">Класичний Бокс</div>
-                    <p>Професійний тренер із класичного боксу. Допомагає учням опанувати класичну школу удару та захисту.</p>
+                    <p>Професійний тренер із класичного боксу, який допомагає учням системно опанувати техніку удару, захисту та переміщень.</p>
                     <ul>
-                        <li><strong>Спрямованість:</strong> Постановка нокаутуючого удару, робота над захисними комбінаціями та загальна фізична підготовка.</li>
-                        <li><strong>Для кого:</strong> Ефективні тренування як для новачків, так і для тих, хто прагне вдосконалити боксерські навички.</li>
+                        <li><strong>Спрямованість:</strong> Постановка акцентованого удару, робота над захисними комбінаціями та загальна фізична підготовка.</li>
+                        <li><strong>Для кого:</strong> Ефективні тренування як для новачків, так і для тих, хто хоче вдосконалити боксерську базу.</li>
                     </ul>
                 </div>
             </div>
@@ -1218,10 +1332,10 @@
                 <div class="trainer-details">
                     <h3>Максим Норець</h3>
                     <div class="role-badge">ММА / Силова підготовка</div>
-                    <p>Тренер зі змішаних єдиноборств та атлетичної підготовки спортсменів.</p>
+                    <p>Тренер зі змішаних єдиноборств та фізичної підготовки спортсменів, який допомагає вибудувати силу й витривалість для рингу та клітки.</p>
                     <ul>
-                        <li><strong>Спеціалізація:</strong> Розвиток функціональної сили, вибухової потужності та атлетизму, необхідних для сучасного бійця ММА.</li>
-                        <li><strong>Стиль:</strong> Інтенсивні та системні навантаження для виховання вольових якостей.</li>
+                        <li><strong>Спеціалізація:</strong> Розвиток функціональної сили, вибухової потужності та атлетизму, необхідних сучасному бійцю ММА.</li>
+                        <li><strong>Стиль:</strong> Інтенсивні й системні навантаження для загартування вольових якостей.</li>
                     </ul>
                 </div>
             </div>
@@ -1233,12 +1347,12 @@
                 <div class="trainer-details">
                     <h3>Максим Білько</h3>
                     <div class="role-badge">Бразильське Джіу-Джитсу / Грепплінг</div>
-                    <p>Досвідчений наставник із бразильського джиу-джитсу та грепплінгу. Виховуй силу, подолай страх, досягай перемоги.</p>
+                    <p>Досвідчений наставник із бразильського джіу-джитсу та грепплінгу. Допомагає виховати впевненість, самоконтроль і вміння діяти в боротьбі.</p>
                     <ul>
                         <li><strong>Досвід:</strong> 9 років у спорті.</li>
-                        <li><strong>Звання та пояси:</strong> КМС з грепплінгу, фіолетовий пояс по Бразильському Джіу-Джитсу.</li>
-                        <li><strong>Освіта:</strong> Закінчив ХДАФК.</li>
-                        <li><strong>Формати занять:</strong> Групові (з 12 років), індивідуальні та сплит-тренування.</li>
+                        <li><strong>Звання та пояси:</strong> КМС з грепплінгу, фіолетовий пояс із бразильського джіу-джитсу.</li>
+                        <li><strong>Освіта:</strong> Випускник ХДАФК.</li>
+                        <li><strong>Формати занять:</strong> Групові (від 12 років), індивідуальні та спліт-тренування.</li>
                     </ul>
                 </div>
             </div>
@@ -1248,15 +1362,15 @@
 
     <section id="prices">
         <h2 class="section-title">
-            <i class="fa-solid fa-tree winter-tree"></i>
-            <span>Прайс <span>на послуги</span></span>
-            <i class="fa-solid fa-tree winter-tree"></i>
+            <i class="fa-solid fa-tree winter-tree nowrap-icon"></i>
+            <span class="title-text">Прайс <span>на послуги</span></span>
+            <i class="fa-solid fa-tree winter-tree nowrap-icon"></i>
         </h2>
         <p style="text-align: center; color: var(--text-muted); margin-top: -30px; margin-bottom: 30px; font-size: 14px;">Оберіть локацію, щоб переглянути актуальну вартість абонементів та занять</p>
 
         <div class="hall-tabs">
             <button class="hall-tab-btn active" onclick="switchHall('prices', 'metalist', this)">Стадіон Металіст</button>
-            <button class="hall-tab-btn" onclick="switchHall('prices', 'rymarska', this)">Вул. Римарська 9</button>
+            <button class="hall-tab-btn" onclick="switchHall('prices', 'rymarska', this)">Вул. Римарська, 9</button>
         </div>
 
         <div id="prices-metalist" class="hall-content active">
@@ -1383,15 +1497,15 @@
 
     <section id="schedule" style="background: #141a24;">
         <h2 class="section-title">
-            <i class="fa-solid fa-snowflake" style="color:#8fd3ff; font-size:26px;"></i>
-            <span>Розклад <span>занять</span></span>
-            <i class="fa-solid fa-snowflake" style="color:#8fd3ff; font-size:26px;"></i>
+            <i class="fa-solid fa-snowflake nowrap-icon" style="color:#8fd3ff; font-size:26px;"></i>
+            <span class="title-text">Розклад <span>занять</span></span>
+            <i class="fa-solid fa-snowflake nowrap-icon" style="color:#8fd3ff; font-size:26px;"></i>
         </h2>
         <p style="text-align: center; color: var(--text-muted); margin-top: -30px; margin-bottom: 30px; font-size: 14px;">Оберіть зал, щоб переглянути актуальний графік групових тренувань</p>
 
         <div class="hall-tabs">
             <button class="hall-tab-btn active" onclick="switchHall('schedule', 'metalist', this)">Стадіон Металіст</button>
-            <button class="hall-tab-btn" onclick="switchHall('schedule', 'rymarska', this)">Вул. Римарська 9</button>
+            <button class="hall-tab-btn" onclick="switchHall('schedule', 'rymarska', this)">Вул. Римарська, 9</button>
         </div>
 
         <div id="schedule-metalist" class="hall-content active">
@@ -1589,13 +1703,17 @@
 
     <footer id="contacts">
         <div class="footer-content">
-            <h2><i class="fa-solid fa-tree winter-tree"></i> Boar <span>Fight Club</span> <i class="fa-solid fa-tree winter-tree"></i></h2>
+            <h2>
+                <i class="fa-solid fa-tree winter-tree nowrap-icon"></i>
+                <span class="title-text">Boar <span>Fight Club</span></span>
+                <i class="fa-solid fa-tree winter-tree nowrap-icon"></i>
+            </h2>
             <p class="footer-desc">Приєднуйся до нашої команди, виховуй характер та ставай сильнішим разом із нами. Чекаємо на кожному тренуванні!</p>
             
             <div class="footer-info-grid">
                 <div class="footer-info-item">
                     <h4>📍 Локації залів</h4>
-                    <p>1. м. Харків, вул. Георгія Тарасенка, стадіон «Металіст» (5 хв від метро)<br>2. м. Харків, вул. Римарська 9 (5 хв від метро)</p>
+                    <p>1. м. Харків, вул. Георгія Тарасенка, стадіон «Металіст» (5 хв від метро)<br>2. м. Харків, вул. Римарська, 9 (5 хв від метро)</p>
                 </div>
                 <div class="footer-info-item">
                     <h4>📞 Зв'язок та запис</h4>
