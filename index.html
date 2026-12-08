@@ -21,12 +21,13 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --bg-color: #121212;
-            --card-bg: #1c1c1c;
-            --border-color: #333333;
+            --bg-color: #11161f;
+            --card-bg: #18202c;
+            --border-color: #2b384e;
             --accent-color: #ffffff;
+            --ice-accent: #8fd3ff;
             --text-main: #ffffff;
-            --text-muted: #aaaaaa;
+            --text-muted: #b3c0d4;
         }
 
         * {
@@ -46,13 +47,47 @@
             line-height: 1.6;
         }
 
+        .snow-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .winter-tree {
+            color: #34d399;
+        }
+
+        .frost-banner {
+            margin-top: 76px;
+            background: #172233;
+            border-bottom: 1px solid var(--border-color);
+            padding: 9px 20px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            color: #dff2ff;
+        }
+
+        .frost-banner i.fa-tree {
+            color: #34d399;
+            margin: 0 6px;
+        }
+
+        .frost-banner i.fa-snowflake {
+            color: var(--ice-accent);
+            margin: 0 6px;
+        }
+
         header {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
-            background: rgba(18, 18, 18, 0.95);
-            backdrop-filter: blur(10px);
+            background: #101621;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -72,7 +107,7 @@
             height: 44px;
             border-radius: 50%;
             object-fit: cover;
-            border: 2px solid #fff;
+            border: 2px solid #cbeaff;
             background: #000;
         }
 
@@ -82,6 +117,9 @@
             color: var(--text-main);
             text-transform: uppercase;
             letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .logo span {
@@ -100,41 +138,46 @@
             text-decoration: none;
             font-weight: 600;
             font-size: 12px;
-            transition: color 0.3s;
+            transition: color 0.2s, transform 0.2s;
             text-transform: uppercase;
             letter-spacing: 1px;
+            display: inline-block;
         }
 
         nav a:hover {
-            color: var(--text-muted);
+            color: var(--ice-accent);
+            transform: translateY(-2px);
         }
 
         .hero {
-            min-height: 100vh;
-            background: linear-gradient(rgba(18,18,18,0.75), rgba(18,18,18,0.92)), url('https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            min-height: 90vh;
+            background: linear-gradient(rgba(13, 19, 29, 0.78), rgba(14, 20, 31, 0.94)), url('https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 120px 20px 60px;
+            padding: 75px 20px 60px;
         }
 
         .hero-badge {
-            display: inline-block;
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 6px 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(143, 211, 255, 0.12);
+            border: 1px solid rgba(143, 211, 255, 0.32);
+            padding: 7px 18px;
             border-radius: 20px;
             font-size: 13px;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 2px;
+            letter-spacing: 1.5px;
             margin-bottom: 20px;
+            color: #e6f5ff;
         }
 
         .hero h1 {
-            font-size: 52px;
+            font-size: 50px;
             font-weight: 900;
             text-transform: uppercase;
             margin-bottom: 20px;
@@ -142,10 +185,14 @@
             max-width: 900px;
         }
 
+        .hero h1 span {
+            color: #d8f0ff;
+        }
+
         .hero p {
             font-size: 17px;
             color: var(--text-muted);
-            max-width: 700px;
+            max-width: 720px;
             margin-bottom: 35px;
         }
 
@@ -159,7 +206,7 @@
 
         .btn {
             background-color: #ffffff;
-            color: #000000;
+            color: #0f1622;
             padding: 15px 35px;
             font-weight: 800;
             text-transform: uppercase;
@@ -171,43 +218,53 @@
         }
 
         .btn:hover {
-            background-color: #dedede;
+            background-color: #e4f4ff;
             transform: translateY(-2px);
         }
 
         .btn-outline {
-            background: transparent;
+            background: rgba(20, 30, 45, 0.55);
             color: #ffffff;
-            border: 2px solid #ffffff;
+            border: 2px solid rgba(255, 255, 255, 0.85);
         }
 
         .btn-outline:hover {
-            background: rgba(255,255,255,0.1);
+            background: rgba(143, 211, 255, 0.16);
+            border-color: var(--ice-accent);
             color: #ffffff;
+            transform: translateY(-2px);
         }
 
         .hero-features {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 20px;
-            max-width: 900px;
+            max-width: 920px;
             width: 100%;
         }
 
         .hero-feature-card {
-            background: rgba(28, 28, 28, 0.7);
+            background: rgba(24, 34, 49, 0.88);
             border: 1px solid var(--border-color);
             padding: 20px;
             border-radius: 8px;
-            backdrop-filter: blur(5px);
             text-align: left;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .hero-feature-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--ice-accent);
         }
 
         .hero-feature-card h4 {
             font-size: 16px;
             font-weight: 800;
-            margin-bottom: 5px;
+            margin-bottom: 6px;
             text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .hero-feature-card p {
@@ -230,10 +287,58 @@
             text-transform: uppercase;
             margin-bottom: 50px;
             letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
         }
 
         .section-title span {
             color: var(--text-muted);
+        }
+
+        .hall-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+
+        .hall-tab-btn {
+            background: var(--card-bg);
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            padding: 12px 26px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 14px;
+            text-transform: uppercase;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            letter-spacing: 1px;
+        }
+
+        .hall-tab-btn:hover {
+            border-color: var(--ice-accent);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .hall-tab-btn.active {
+            background: #e6f5ff;
+            color: #0e1520;
+            border-color: #e6f5ff;
+        }
+
+        .hall-content {
+            display: none;
+        }
+
+        .hall-content.active {
+            display: block;
         }
 
         .about-grid {
@@ -249,10 +354,17 @@
             font-size: 15px;
         }
 
+        .about-photo-frame {
+            background: url('https://i.postimg.cc/fynN3QJW/channels4-profile.jpg') center/cover;
+            height: 380px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
         .achievements-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 8px;
+            border-radius: 10px;
             padding: 40px;
             display: grid;
             grid-template-columns: 1.2fr 0.8fr;
@@ -307,7 +419,7 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.2));
+            background: linear-gradient(to top, rgba(8, 13, 22, 0.85), rgba(8, 13, 22, 0.22));
             border-radius: 6px;
         }
 
@@ -318,20 +430,20 @@
 
         .achievements-media a {
             color: #fff;
-            background: rgba(255,255,255,0.15);
-            border: 1px solid var(--border-color);
+            background: rgba(143, 211, 255, 0.22);
+            border: 1px solid rgba(143, 211, 255, 0.45);
             padding: 8px 16px;
             border-radius: 4px;
             text-decoration: none;
             margin-top: 15px;
             font-weight: 700;
             font-size: 13px;
-            transition: background 0.2s;
-            backdrop-filter: blur(4px);
+            transition: background 0.2s, transform 0.2s;
         }
 
         .achievements-media a:hover {
-            background: rgba(255,255,255,0.3);
+            background: rgba(143, 211, 255, 0.36);
+            transform: translateY(-2px);
         }
 
         .directions-grid {
@@ -353,13 +465,13 @@
             text-decoration: none;
             color: var(--text-main);
             display: block;
-            transition: all 0.3s ease;
+            transition: transform 0.2s, border-color 0.2s, background-color 0.2s;
         }
 
         .direction-card:hover {
-            border-color: #ffffff;
             transform: translateY(-4px);
-            background: #1f1f1f;
+            border-color: var(--ice-accent);
+            background: #1f293a;
         }
 
         .direction-card span {
@@ -374,7 +486,7 @@
         .trainer-profile-section {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 8px;
+            border-radius: 10px;
             padding: 40px;
             margin-bottom: 40px;
             scroll-margin-top: 100px;
@@ -404,8 +516,9 @@
 
         .trainer-details .role-badge {
             display: inline-block;
-            background: #333;
-            color: #fff;
+            background: rgba(143, 211, 255, 0.14);
+            border: 1px solid rgba(143, 211, 255, 0.3);
+            color: #e4f4ff;
             padding: 4px 12px;
             font-size: 12px;
             font-weight: 700;
@@ -435,10 +548,11 @@
         }
 
         .trainer-details ul li::before {
-            content: "▪";
+            content: "❄";
             position: absolute;
             left: 0;
-            color: #fff;
+            color: var(--ice-accent);
+            font-size: 12px;
         }
 
         .prices-container {
@@ -453,7 +567,7 @@
         .price-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 8px;
+            border-radius: 10px;
             padding: 30px;
         }
 
@@ -472,8 +586,9 @@
             justify-content: space-between;
             align-items: center;
             padding: 12px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
             font-size: 14px;
+            gap: 15px;
         }
 
         .price-row:last-child {
@@ -489,6 +604,40 @@
             font-weight: 800;
             color: #fff;
             font-size: 16px;
+            white-space: nowrap;
+        }
+
+        .other-trainers-list {
+            background: rgba(143, 211, 255, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 14px 16px;
+            margin-top: 10px;
+        }
+
+        .other-trainers-title {
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #dff2ff;
+            margin-bottom: 10px;
+        }
+
+        .other-trainers-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .trainer-chip {
+            background: #222d3f;
+            border: 1px solid var(--border-color);
+            color: #eef7ff;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 4px;
         }
 
         .schedule-standalone-card {
@@ -510,7 +659,7 @@
         }
 
         .schedule-day-box {
-            background: #161616;
+            background: #131924;
             border: 1px solid var(--border-color);
             border-radius: 8px;
             padding: 25px;
@@ -518,7 +667,7 @@
             width: 100%;
         }
 
-        .schedule-day-box:last-child {
+        .schedule-day-box.full-span-center {
             grid-column: 1 / -1;
             max-width: 500px; 
             margin: 0 auto;
@@ -528,8 +677,8 @@
         .schedule-day-box h4 {
             font-size: 16px;
             font-weight: 900;
-            color: #000;
-            background: #fff;
+            color: #0e1622;
+            background: #e6f5ff;
             padding: 10px 15px;
             margin-bottom: 20px;
             border-radius: 4px;
@@ -553,8 +702,9 @@
 
         .sched-time {
             font-weight: 800;
-            color: #fff;
-            background: rgba(255,255,255,0.08);
+            color: #e6f5ff;
+            background: rgba(143, 211, 255, 0.14);
+            border: 1px solid rgba(143, 211, 255, 0.24);
             padding: 4px 8px;
             border-radius: 4px;
             font-size: 13px;
@@ -565,7 +715,7 @@
             flex-grow: 1;
             font-weight: 600;
             font-size: 14px;
-            color: #ddd;
+            color: #e2ecf8;
             text-align: left;
         }
 
@@ -580,7 +730,7 @@
         .price-conditions {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 8px;
+            border-radius: 10px;
             padding: 30px;
         }
 
@@ -601,19 +751,19 @@
             font-size: 14px;
             margin-bottom: 10px;
             position: relative;
-            padding-left: 20px;
+            padding-left: 22px;
         }
 
         .price-conditions ul li::before {
-            content: "•";
+            content: "❄";
             position: absolute;
             left: 0;
-            color: #fff;
-            font-weight: bold;
+            color: var(--ice-accent);
+            font-size: 12px;
         }
 
         footer {
-            background: #080808;
+            background: #0a0e16;
             padding: 80px 20px 40px;
             border-top: 1px solid var(--border-color);
             text-align: center;
@@ -652,7 +802,7 @@
             text-align: center;
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 8px;
+            border-radius: 10px;
             padding: 25px;
         }
 
@@ -695,7 +845,7 @@
 
         .social-btn:hover {
             transform: translateY(-2px);
-            opacity: 0.9;
+            opacity: 0.92;
         }
 
         .btn-instagram {
@@ -705,13 +855,7 @@
         .btn-tiktok {
             background-color: #000000;
             border: 2px solid #25f4ee;
-            box-shadow: 0 0 12px rgba(37, 244, 238, 0.3);
             color: #ffffff;
-        }
-        
-        .btn-tiktok i {
-            color: #ffffff;
-            text-shadow: -2px 0 #fe2c55, 2px 2px #25f4ee;
         }
 
         .btn-youtube {
@@ -719,10 +863,16 @@
         }
 
         .footer-bottom {
-            border-top: 1px solid rgba(255,255,255,0.05);
+            border-top: 1px solid rgba(143, 211, 255, 0.14);
             padding-top: 25px;
-            color: #777;
+            color: #8a99b0;
             font-size: 13px;
+        }
+
+        .footer-author {
+            margin-top: 8px;
+            color: #a9b8cf;
+            font-size: 12px;
         }
 
         @media (max-width: 950px) {
@@ -734,7 +884,7 @@
                 grid-template-columns: 1fr;
             }
 
-            .schedule-day-box:last-child {
+            .schedule-day-box.full-span-center {
                 grid-column: auto;
                 max-width: 100%;
             }
@@ -750,6 +900,15 @@
             .hero h1 {
                 font-size: 36px;
             }
+
+            .frost-banner {
+                margin-top: 74px;
+            }
+
+            .hero {
+                padding-top: 55px;
+            }
+
             nav {
                 display: none;
             }
@@ -758,10 +917,12 @@
 </head>
 <body>
 
+    <canvas class="snow-canvas" id="snowCanvas" aria-hidden="true"></canvas>
+
     <header>
         <div class="logo-container">
             <img src="https://i.postimg.cc/7Z3hNXgL/photo-2026-09-21-12-42-53.jpg" alt="Boar Logo" class="logo-img">
-            <div class="logo">Boar <span>Fight Club</span></div>
+            <div class="logo">Boar <span>Fight Club</span> <i class="fa-solid fa-snowflake" style="color:#8fd3ff; font-size:14px;"></i></div>
         </div>
         <nav>
             <a href="#about">Про клуб</a>
@@ -774,10 +935,20 @@
         </nav>
     </header>
 
+    <div class="frost-banner">
+        <i class="fa-solid fa-snowflake"></i>
+        Зимовий сезон тренувань у Харкові • Теплі зали та сильний характер
+        <i class="fa-solid fa-tree"></i>
+    </div>
+
     <section class="hero">
-        <div class="hero-badge">Харків • Стадіон Металіст</div>
+        <div class="hero-badge">
+            <i class="fa-solid fa-tree winter-tree"></i>
+            Харків • Стадіон Металіст • Вул. Римарська 9
+            <i class="fa-solid fa-tree winter-tree"></i>
+        </div>
         <h1>Територія сильних характером у <span>Boar Fight Club</span></h1>
-        <p>Професійний клуб єдиноборств у Харкові. Розвивай фізичну силу, стійкість та техніку під керівництвом досвідчених наставників.</p>
+        <p>Професійний клуб єдиноборств у Харкові. Розвивай фізичну силу, стійкість та техніку під керівництвом досвідчених наставників у двох локаціях міста.</p>
         
         <div class="hero-buttons">
             <a href="#directions" class="btn btn-outline">Обрати напрямок</a>
@@ -787,60 +958,66 @@
 
         <div class="hero-features">
             <div class="hero-feature-card">
-                <h4>Профі-тренери</h4>
+                <h4><i class="fa-solid fa-snowflake" style="color:#8fd3ff;"></i> Профі-тренери</h4>
                 <p>Титуловані спортсмени та діючі бійці з великим досвідом.</p>
             </div>
             <div class="hero-feature-card">
-                <h4>Для всіх рівнів</h4>
+                <h4><i class="fa-solid fa-tree winter-tree"></i> Для всіх рівнів</h4>
                 <p>Програми для новачків з нуля, аматорів та професіоналів.</p>
             </div>
             <div class="hero-feature-card">
-                <h4>Потужна атмосфера</h4>
-                <p>Дисципліна, дружня команда та розвиток бійцівського духу.</p>
+                <h4><i class="fa-solid fa-snowflake" style="color:#8fd3ff;"></i> Дві локації</h4>
+                <p>Зручні зали на стадіоні «Металіст» та у центрі міста на вул. Римарській 9.</p>
             </div>
         </div>
     </section>
 
     <section id="about">
-        <h2 class="section-title">Про наш <span>клуб</span></h2>
+        <h2 class="section-title">
+            <i class="fa-solid fa-tree winter-tree"></i>
+            <span>Про наш <span>клуб</span></span>
+            <i class="fa-solid fa-tree winter-tree"></i>
+        </h2>
         <div class="about-grid">
             <div class="about-text">
-                <p><strong>Boar Fight Club</strong> був заснований <strong>3 серпня 2019 році</strong> в Харкові як сучасний центр бойових мистецтв, що об'єднує під одним дахом найкращі бійцівські дисципліни. Клуб розташований у зручному місці на території стадіону «Металіст».</p>
+                <p><strong>Boar Fight Club</strong> був заснований <strong>3 серпня 2019 року</strong> в Харкові як сучасний центр бойових мистецтв, що об'єднує під одним дахом найкращі бійцівські дисципліни. Клуб працює у двох зручних локаціях: на території стадіону «Металіст» та в центрі міста за адресою вул. Римарська 9.</p>
                 <p>Наша головна мета — не просто навчити наносити удари чи проводити прийоми, а створити середовище, де кожен вихованець загартовує характер, стає дисциплінованішим, впевненішим у собі та фізично міцнішим.</p>
                 <p>Ми відкриті як для дорослих, так і для наймолодших спортсменів. Індивідуальний підхід до кожного дозволяє досягати високих результатів незалежно від вашої початкової підготовки.</p>
             </div>
-            <div style="background: url('https://i.postimg.cc/fynN3QJW/channels4-profile.jpg') center/cover; height: 380px; border-radius: 8px; border: 1px solid var(--border-color);"></div>
+            <div class="about-photo-frame"></div>
         </div>
     </section>
 
-    <section id="achievements" style="background: #151515;">
-    <h2 class="section-title">Наші <span>досягнення</span></h2>
+    <section id="achievements" style="background: #141a24;">
+        <h2 class="section-title">
+            <i class="fa-solid fa-snowflake" style="color:#8fd3ff; font-size:26px;"></i>
+            <span>Наші <span>досягнення</span></span>
+            <i class="fa-solid fa-snowflake" style="color:#8fd3ff; font-size:26px;"></i>
+        </h2>
 
-    <!-- Перша картка: Чемпіонат Світу (Іспанія) -->
-    <div class="achievements-card">
-        <div class="achievements-text">
-            <h3>Чемпіонат Світу (Іспанія)</h3>
-            <p>Нашу команду на світовій арені в Іспанії представляли найкращі спортсмени, які продемонстрували залізну волю, характер та високу майстерність:</p>
-            
-            <ul class="achievements-list">
-                <li><strong>Старцева Дар'я</strong> — 🥇🥇🥇</li>
-                <li><strong>Маркевич Дмитро</strong> — 🥇🥉</li>
-                <li><strong>Коновалов Кирило</strong> — 🥈🥉</li>
-                <li><strong>Волянський Артем</strong> — 🥈</li>
-                <li><strong>Файзуліна Дарина</strong> — 🥉</li>
-                <li><strong>Хрипунов Дмитро</strong> — 🥉</li>
-            </ul>
+        <div class="achievements-card">
+            <div class="achievements-text">
+                <h3>Чемпіонат Світу (Іспанія)</h3>
+                <p>Нашу команду на світовій арені в Іспанії представляли найкращі спортсмени, які продемонстрували залізну волю, характер та високу майстерність:</p>
+                
+                <ul class="achievements-list">
+                    <li><strong>Старцева Дар'я</strong> — 🥇🥇🥇</li>
+                    <li><strong>Маркевич Дмитро</strong> — 🥇🥉</li>
+                    <li><strong>Коновалов Кирило</strong> — 🥈🥉</li>
+                    <li><strong>Волянський Артем</strong> — 🥈</li>
+                    <li><strong>Файзуліна Дарина</strong> — 🥉</li>
+                    <li><strong>Хрипунов Дмитро</strong> — 🥉</li>
+                </ul>
 
-            <p style="margin-top: 15px;">У напружених поєдинках з бійцями зі всієї планети, наші спортсмени вибороли свої світові нагороди, гідно представивши клуб та країну на міжнародному рівні.</p>
-            <p>Цей тріумф на Чемпіонаті Світу став яскравим підтвердженням високого класу нашої команди, потужної підготовки та незламного характеру!</p>
+                <p style="margin-top: 15px;">У напружених поєдинках з бійцями зі всієї планети, наші спортсмени вибороли свої світові нагороди, гідно представивши клуб та країну на міжнародному рівні.</p>
+                <p>Цей тріумф на Чемпіонаті Світу став яскравим підтвердженням високого класу нашої команди, потужної підготовки та незламного характеру!</p>
             </div>
             <div class="achievements-media" style="background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.5)), url('https://i.postimg.cc/HkCHJ3Kh/IMG-1130.avif') center/cover no-repeat !important;">
                 <span style="font-weight: 700; text-transform: uppercase; font-size: 13px; letter-spacing: 1px;">Чемпіонат Світу ІСКА</span>
-                <a href="gallery-spain.html" target="_blank"><i class="fa-solid fa-images"></i> Переглянути всі фото</a>
+                <a href="gallery-spain.html"><i class="fa-solid fa-images"></i> Переглянути всі фото</a>
             </div>
         </div>
 
-        <!-- Друга картка: Чемпіонат Європи (Германія) -->
         <div class="achievements-card" style="margin-top: 30px;">
             <div class="achievements-text">
                 <h3>Чемпіонат Європи (Германія)</h3>
@@ -860,19 +1037,23 @@
             </div>
             <div class="achievements-media">
                 <span style="font-weight: 700; text-transform: uppercase; font-size: 13px; letter-spacing: 1px;">Чемпіонат Європи ІСКА</span>
-                <a href="gallery.html" target="_blank"><i class="fa-solid fa-images"></i> Переглянути всі фото</a>
+                <a href="gallery.html"><i class="fa-solid fa-images"></i> Переглянути всі фото</a>
             </div>
         </div>
     </section>
 
     <section id="directions">
-        <h2 class="section-title">Наші <span>напрямки</span></h2>
+        <h2 class="section-title">
+            <i class="fa-solid fa-tree winter-tree"></i>
+            <span>Наші <span>напрямки</span></span>
+            <i class="fa-solid fa-tree winter-tree"></i>
+        </h2>
         <p style="text-align: center; color: var(--text-muted); margin-top: -30px; margin-bottom: 40px; font-size: 14px;">Оберіть напрямок, щоб плавно перейти до профільних тренерів:</p>
         
         <div class="directions-grid">
             <a href="#trainer-igor" class="direction-card">
                 Кікбоксинг
-                <span>Ігор Кавиршин / Волянський Артем</span>
+                <span>Ігор Кавиршин / Артем Волянський</span>
             </a>
             <a href="#group-boxing" class="direction-card">
                 Класичний Бокс
@@ -897,8 +1078,12 @@
         </div>
     </section>
 
-    <section id="trainers" style="background: #151515;">
-        <h2 class="section-title">Наші <span>Тренери</span></h2>
+    <section id="trainers" style="background: #141a24;">
+        <h2 class="section-title">
+            <i class="fa-solid fa-snowflake" style="color:#8fd3ff; font-size:26px;"></i>
+            <span>Наші <span>Тренери</span></span>
+            <i class="fa-solid fa-snowflake" style="color:#8fd3ff; font-size:26px;"></i>
+        </h2>
 
         <div class="trainer-profile-section" id="trainer-igor">
             <div class="trainer-profile-grid">
@@ -936,7 +1121,7 @@
             <div class="trainer-profile-grid">
                 <div class="trainer-big-img" style="background-image: url('https://i.postimg.cc/PxygqnbL/IMG-20260921-114758-783.jpg');"></div>
                 <div class="trainer-details">
-                    <h3>Артем Воляньский</h3>
+                    <h3>Артем Волянський</h3>
                     <div class="role-badge">Тренер єдиноборств • Нове ім'я в клубi</div>
                     <p>Молодий і амбітний тренер, який розпочинає свій яскравий шлях у клубі та відкриває набір у свою першу тренувальну групу.</p>
                     <ul>
@@ -1059,72 +1244,123 @@
     </section>
 
     <section id="prices">
-        <h2 class="section-title">Прайс <span>на послуги</span></h2>
-        <p style="text-align: center; color: var(--text-muted); margin-top: -30px; margin-bottom: 40px; font-size: 14px;">Вартість абонементів та індивідуальних занять</p>
+        <h2 class="section-title">
+            <i class="fa-solid fa-tree winter-tree"></i>
+            <span>Прайс <span>на послуги</span></span>
+            <i class="fa-solid fa-tree winter-tree"></i>
+        </h2>
+        <p style="text-align: center; color: var(--text-muted); margin-top: -30px; margin-bottom: 30px; font-size: 14px;">Оберіть локацію, щоб переглянути актуальну вартість абонементів та занять</p>
 
-        <div class="prices-container">
-            <div class="price-card">
-                <h3>Ціни на тренування</h3>
-                <div class="price-row">
-                    <span>Разове відвідування</span>
-                    <span>250 грн</span>
+        <div class="hall-tabs">
+            <button class="hall-tab-btn active" onclick="switchHall('prices', 'metalist', this)">Стадіон Металіст</button>
+            <button class="hall-tab-btn" onclick="switchHall('prices', 'rymarska', this)">Вул. Римарська 9</button>
+        </div>
+
+        <div id="prices-metalist" class="hall-content active">
+            <div class="prices-container">
+                <div class="price-card">
+                    <h3>Групові тренування</h3>
+                    <div class="price-row">
+                        <span>Разове відвідування</span>
+                        <span>250 грн</span>
+                    </div>
+                    <div class="price-row">
+                        <span>8 занять</span>
+                        <span>1550 грн</span>
+                    </div>
+                    <div class="price-row">
+                        <span>12 занять</span>
+                        <span>1800 грн</span>
+                    </div>
+                    <div class="price-row">
+                        <span>20 занять</span>
+                        <span>2400 грн</span>
+                    </div>
+                    <p style="font-size: 12px; color: var(--text-muted); margin-top: 20px;">* Абонемент діє на всі напрямки в межах 30 календарних днів.</p>
                 </div>
-                <div class="price-row">
-                    <span>8 занять</span>
-                    <span>1550 грн</span>
+
+                <div class="price-card">
+                    <h3>Індивідуальні тренування</h3>
+                    <div class="price-row">
+                        <span>Ігор Кавиршин</span>
+                        <span>700 грн</span>
+                    </div>
+                    <div class="price-row">
+                        <span>Дарина Файзуліна, Анна Кавиршина, Аліна, Марія, Артем Волянський</span>
+                        <span>500 грн</span>
+                    </div>
+                    <div class="price-row">
+                        <span>Інші тренери</span>
+                        <span>600 грн</span>
+                    </div>
+                    <div class="other-trainers-list">
+                        <div class="other-trainers-title">Інші тренери (600 грн):</div>
+                        <div class="other-trainers-grid">
+                            <span class="trainer-chip">Віталій Ярмак</span>
+                            <span class="trainer-chip">Віталій Татарчук</span>
+                            <span class="trainer-chip">Богдан Татарчук</span>
+                            <span class="trainer-chip">Олександр Чурсін</span>
+                            <span class="trainer-chip">Максим Норець</span>
+                            <span class="trainer-chip">Максим Білько</span>
+                            <span class="trainer-chip">Вікторія</span>
+                            <span class="trainer-chip">Євгеній</span>
+                        </div>
+                    </div>
                 </div>
-                <div class="price-row">
-                    <span>12 занять</span>
-                    <span>1800 грн</span>
-                </div>
-                <div class="price-row">
-                    <span>20 занять</span>
-                    <span>2400 грн</span>
-                </div>
-                <p style="font-size: 12px; color: var(--text-muted); margin-top: 20px;">* Абонемент діє на всі напрямки в межах 30-ти календарних днів.</p>
             </div>
+        </div>
 
-            <div class="price-card">
-                <h3>Індивідуальні тренування</h3>
-                <div class="price-row">
-                    <span>Ігор Кавиршин</span>
-                    <span>700 грн</span>
+        <div id="prices-rymarska" class="hall-content">
+            <div class="prices-container">
+                <div class="price-card">
+                    <h3>Групові тренування</h3>
+                    <div class="price-row">
+                        <span>Разове заняття</span>
+                        <span>300 грн</span>
+                    </div>
+                    <div class="price-row">
+                        <span>4 заняття</span>
+                        <span>800 грн</span>
+                    </div>
+                    <div class="price-row">
+                        <span>8 занять</span>
+                        <span>1700 грн</span>
+                    </div>
+                    <div class="price-row">
+                        <span>12 занять</span>
+                        <span>2000 грн</span>
+                    </div>
+                    <p style="font-size: 12px; color: var(--text-muted); margin-top: 20px;">* Абонемент діє на всі напрямки в межах 30 календарних днів.</p>
                 </div>
-                <div class="price-row">
-                    <span>Анна Кавиршина</span>
-                    <span>500 грн</span>
-                </div>
-                <div class="price-row">
-                    <span>Вікторія</span>
-                    <span>400 грн</span>
-                </div>
-                <div class="price-row">
-                    <span>Артем Воляньский</span>
-                    <span>400 грн</span>
-                </div>
-                <div class="price-row">
-                    <span>Олександр Чурсін</span>
-                    <span>500 грн</span>
-                </div>
-                <div class="price-row">
-                    <span>Віталій Ярмак</span>
-                    <span>600 грн</span>
-                </div>
-                <div class="price-row">
-                    <span>Богдан Татарчук</span>
-                    <span>400 грн</span>
-                </div>
-                <div class="price-row">
-                    <span>Віталій Татарчук</span>
-                    <span>600 грн</span>
-                </div>
-                <div class="price-row">
-                    <span>Максим Норець</span>
-                    <span>500 грн</span>
-                </div>
-                <div class="price-row">
-                    <span>Максим Білько</span>
-                    <span>500 грн</span>
+
+                <div class="price-card">
+                    <h3>Індивідуальні тренування</h3>
+                    <div class="price-row">
+                        <span>Ігор Кавиршин</span>
+                        <span>700 грн</span>
+                    </div>
+                    <div class="price-row">
+                        <span>Інші тренери</span>
+                        <span>600 грн</span>
+                    </div>
+                    <div class="other-trainers-list">
+                        <div class="other-trainers-title">Інші тренери (600 грн):</div>
+                        <div class="other-trainers-grid">
+                            <span class="trainer-chip">Євгеній</span>
+                            <span class="trainer-chip">Аліна</span>
+                            <span class="trainer-chip">Марія</span>
+                            <span class="trainer-chip">Артем Волянський</span>
+                            <span class="trainer-chip">Анна Кавиршина</span>
+                            <span class="trainer-chip">Дарина Файзуліна</span>
+                            <span class="trainer-chip">Олександр Чурсін</span>
+                            <span class="trainer-chip">Віталій Ярмак</span>
+                            <span class="trainer-chip">Богдан Татарчук</span>
+                            <span class="trainer-chip">Віталій Татарчук</span>
+                            <span class="trainer-chip">Максим Норець</span>
+                            <span class="trainer-chip">Максим Білько</span>
+                            <span class="trainer-chip">Вікторія</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1132,140 +1368,216 @@
         <div class="price-conditions">
             <h3>Умови дії абонемента</h3>
             <ul>
-                <li>Термін дії абонемента та пакету з тренером 1 місяць — 30 календарних днів з моменту активації абонемента.</li>
-                <li>Заморозка абонемента, а також перенесення персональних занять з тренером, здійснюється лише за наявності лікарняного листа (з 3 печатками). Також, діє заморозка абонемента на 7 днів — 300 грн.</li>
-                <li>Вхід у зал здійснюється при наявності абонемента або купуючи разове тренування з тренером.</li>
+                <li>Термін дії абонементу та пакету з тренером — 1 місяць (30 календарних днів з моменту активації абонементу).</li>
+                <li>Заморозка абонементу, а також перенесення персональних занять з тренером здійснюється лише за наявності лікарняного листа (з 3 печатками). Також діє заморозка абонементу на 7 днів — 300 грн.</li>
+                <li>За наявності довідки абонемент на 12 занять продовжується на 3 заняття, абонемент на 8 занять — на 2 заняття.</li>
+                <li>Вхід у зал здійснюється за наявності абонементу або купуючи разове тренування з тренером.</li>
                 <li>Оплата при активованому абонементі поверненню не підлягає.</li>
                 <li>Запис на індивідуальні тренування здійснюється за передоплатою 50%.</li>
             </ul>
         </div>
     </section>
 
-    <section id="schedule" style="background: #151515;">
-        <h2 class="section-title">Розклад <span>занять</span></h2>
-        <p style="text-align: center; color: var(--text-muted); margin-top: -30px; margin-bottom: 40px; font-size: 14px;">Актуальний графік групових тренувань по днях тижня</p>
+    <section id="schedule" style="background: #141a24;">
+        <h2 class="section-title">
+            <i class="fa-solid fa-snowflake" style="color:#8fd3ff; font-size:26px;"></i>
+            <span>Розклад <span>занять</span></span>
+            <i class="fa-solid fa-snowflake" style="color:#8fd3ff; font-size:26px;"></i>
+        </h2>
+        <p style="text-align: center; color: var(--text-muted); margin-top: -30px; margin-bottom: 30px; font-size: 14px;">Оберіть зал, щоб переглянути актуальний графік групових тренувань</p>
 
-        <div class="schedule-standalone-card" style="background: #121212; margin-bottom: 0;">
-            <div class="schedule-grid-days">
-                <div class="schedule-day-box">
-                    <h4>ПН / СР / ПТ</h4>
-                    <div class="schedule-item">
-                        <span class="sched-time">15:00</span>
-                        <span class="sched-info">Самооборона</span>
-                        <span class="sched-trainer">Вікторія</span>
+        <div class="hall-tabs">
+            <button class="hall-tab-btn active" onclick="switchHall('schedule', 'metalist', this)">Стадіон Металіст</button>
+            <button class="hall-tab-btn" onclick="switchHall('schedule', 'rymarska', this)">Вул. Римарська 9</button>
+        </div>
+
+        <div id="schedule-metalist" class="hall-content active">
+            <div class="schedule-standalone-card" style="background: #121722; margin-bottom: 0;">
+                <div class="schedule-grid-days">
+                    <div class="schedule-day-box">
+                        <h4>ПН / СР / ПТ</h4>
+                        <div class="schedule-item">
+                            <span class="sched-time">16:00</span>
+                            <span class="sched-info">Кікбоксинг, діти</span>
+                            <span class="sched-trainer">Артем Волянський</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span class="sched-time">16:00</span>
+                            <span class="sched-info">ММА, діти та юніори</span>
+                            <span class="sched-trainer">Максим Норець</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span class="sched-time">16:00</span>
+                            <span class="sched-info">Жіночий кікбоксинг</span>
+                            <span class="sched-trainer">Марія</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span class="sched-time">17:00</span>
+                            <span class="sched-info">Бокс, діти</span>
+                            <span class="sched-trainer">Артем Волянський</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span class="sched-time">17:00</span>
+                            <span class="sched-info">Фітбоксинг</span>
+                            <span class="sched-trainer">Дарина Файзуліна</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span class="sched-time">18:00</span>
+                            <span class="sched-info">Грепплінг</span>
+                            <span class="sched-trainer">Віталій Ярмак</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span class="sched-time">18:00</span>
+                            <span class="sched-info">Юніори / дорослі</span>
+                            <span class="sched-trainer">Богдан Татарчук</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span class="sched-time">19:00</span>
+                            <span class="sched-info">Тайський бокс, 14+</span>
+                            <span class="sched-trainer">Олександр Чурсін</span>
+                        </div>
                     </div>
-                    <div class="schedule-item">
-                        <span class="sched-time">16:00</span>
-                        <span class="sched-info">Кікбоксинг</span>
-                        <span class="sched-trainer">Артем Воляньский</span>
+
+                    <div class="schedule-day-box">
+                        <h4>ВТ / ЧТ</h4>
+                        <div class="schedule-item">
+                            <span class="sched-time">16:00</span>
+                            <span class="sched-info">Бокс, діти + юніори</span>
+                            <span class="sched-trainer">Віталій Татарчук</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span class="sched-time">16:30</span>
+                            <span class="sched-info">Кікбоксинг, діти</span>
+                            <span class="sched-trainer">Ігор Кавиршин</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span class="sched-time">17:00</span>
+                            <span class="sched-info">ММА, новачки</span>
+                            <span class="sched-trainer">Віталій Ярмак</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span class="sched-time">17:30</span>
+                            <span class="sched-info">Кікбоксинг, юніори</span>
+                            <span class="sched-trainer">Ігор Кавиршин</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span class="sched-time">17:30</span>
+                            <span class="sched-info">Тайський бокс, діти + юніори</span>
+                            <span class="sched-trainer">Олександр Чурсін</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span class="sched-time">18:00</span>
+                            <span class="sched-info">ММА, юніори</span>
+                            <span class="sched-trainer">Віталій Ярмак</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span class="sched-time">19:00</span>
+                            <span class="sched-info">Кікбоксинг, дорослі</span>
+                            <span class="sched-trainer">Ігор Кавиршин</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span class="sched-time">19:00</span>
+                            <span class="sched-info">Бокс</span>
+                            <span class="sched-trainer">Євгеній</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span class="sched-time">19:30</span>
+                            <span class="sched-info">ММА, дорослі</span>
+                            <span class="sched-trainer">Віталій Ярмак</span>
+                        </div>
                     </div>
-                    <div class="schedule-item">
-                        <span class="sched-time">16:00</span>
-                        <span class="sched-info">ММА діти</span>
-                        <span class="sched-trainer">Максим Норець</span>
-                    </div>
-                    <div class="schedule-item">
-                        <span class="sched-time">17:00</span>
-                        <span class="sched-info">Бокс діти</span>
-                        <span class="sched-trainer">Ігор Кавиршин</span>
-                    </div>
-                    <div class="schedule-item">
-                        <span class="sched-time">17:00</span>
-                        <span class="sched-info">Фітбоксинг</span>
-                        <span class="sched-trainer">Дарина Файзуліна</span>
-                    </div>
-                    <div class="schedule-item">
-                        <span class="sched-time">18:00</span>
-                        <span class="sched-info">Джиу-джитсу</span>
-                        <span class="sched-trainer">Максим Білько</span>
-                    </div>
-                    <div class="schedule-item">
-                        <span class="sched-time">18:00</span>
-                        <span class="sched-info">Бокс</span>
-                        <span class="sched-trainer">Богдан Татарчук</span>
-                    </div>
-                    <div class="schedule-item">
-                        <span class="sched-time">19:00</span>
-                        <span class="sched-info">Тайський бокс</span>
-                        <span class="sched-trainer">Олександр Чурсін</span>
-                    </div>
-                    <div class="schedule-item">
-                        <span class="sched-time">20:00</span>
-                        <span class="sched-info">Жіночий бокс</span>
-                        <span class="sched-trainer">Вікторія</span>
+
+                    <div class="schedule-day-box full-span-center">
+                        <h4>СУБОТА</h4>
+                        <div class="schedule-item">
+                            <span class="sched-time">09:00</span>
+                            <span class="sched-info">Бокс</span>
+                            <span class="sched-trainer">Євгеній</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span class="sched-time">11:00</span>
+                            <span class="sched-info">Кікбоксинг, спільна група</span>
+                            <span class="sched-trainer">Ігор Кавиршин</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span class="sched-time">11:00</span>
+                            <span class="sched-info">Бокс, діти + юніори</span>
+                            <span class="sched-trainer">Віталій Татарчук</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span class="sched-time">14:00</span>
+                            <span class="sched-info">ММА</span>
+                            <span class="sched-trainer">Віталій Ярмак</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span class="sched-time">17:00</span>
+                            <span class="sched-info">Тайський бокс, діти + юніори</span>
+                            <span class="sched-trainer">Олександр Чурсін</span>
+                        </div>
                     </div>
                 </div>
+            </div>
+        </div>
 
-                <div class="schedule-day-box">
-                    <h4>ВТ / ЧТ</h4>
-                    <div class="schedule-item">
-                        <span class="sched-time">16:00</span>
-                        <span class="sched-info">Бокс</span>
-                        <span class="sched-trainer">Віталій Татарчук</span>
+        <div id="schedule-rymarska" class="hall-content">
+            <div class="schedule-standalone-card" style="background: #121722; margin-bottom: 0;">
+                <div class="schedule-grid-days">
+                    <div class="schedule-day-box">
+                        <h4>ПН / СР / ПТ</h4>
+                        <div class="schedule-item">
+                            <span class="sched-time">07:30</span>
+                            <span class="sched-info">Бокс</span>
+                            <span class="sched-trainer">Євгеній</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span class="sched-time">10:00</span>
+                            <span class="sched-info">Функціональний тренінг</span>
+                            <span class="sched-trainer">Аліна</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span class="sched-time">16:00</span>
+                            <span class="sched-info">Дитячий бокс</span>
+                            <span class="sched-trainer">Аліна</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span class="sched-time">17:00</span>
+                            <span class="sched-info">Фітбоксинг</span>
+                            <span class="sched-trainer">Аліна</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span class="sched-time">18:00</span>
+                            <span class="sched-info">Кікбоксинг</span>
+                            <span class="sched-trainer">Ігор Кавиршин</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span class="sched-time">19:30</span>
+                            <span class="sched-info">Бокс</span>
+                            <span class="sched-trainer">Євгеній</span>
+                        </div>
                     </div>
-                    <div class="schedule-item">
-                        <span class="sched-time">16:30</span>
-                        <span class="sched-info">Кікбоксинг діти</span>
-                        <span class="sched-trainer">Ігор Кавиршин</span>
-                    </div>
-                    <div class="schedule-item">
-                        <span class="sched-time">17:00</span>
-                        <span class="sched-info">ММА новачки</span>
-                        <span class="sched-trainer">Віталій Ярмак</span>
-                    </div>
-                    <div class="schedule-item">
-                        <span class="sched-time">17:30</span>
-                        <span class="sched-info">Кікбоксинг юн.</span>
-                        <span class="sched-trainer">Ігор Кавиршин</span>
-                    </div>
-                    <div class="schedule-item">
-                        <span class="sched-time">17:30</span>
-                        <span class="sched-info">Тайський бокс</span>
-                        <span class="sched-trainer">Олександр Чурсін</span>
-                    </div>
-                    <div class="schedule-item">
-                        <span class="sched-time">18:00</span>
-                        <span class="sched-info">ММА юніори</span>
-                        <span class="sched-trainer">Віталій Ярмак</span>
-                    </div>
-                    <div class="schedule-item">
-                        <span class="sched-time">19:00</span>
-                        <span class="sched-info">Кікбоксинг дор.</span>
-                        <span class="sched-trainer">Ігор Кавиршин</span>
-                    </div>
-                    <div class="schedule-item">
-                        <span class="sched-time">19:30</span>
-                        <span class="sched-info">ММА дорослі</span>
-                        <span class="sched-trainer">Віталій Ярмак</span>
-                    </div>
-                </div>
 
-                <div class="schedule-day-box">
-                    <h4>СУБОТА</h4>
-                    <div class="schedule-item">
-                        <span class="sched-time">11:00</span>
-                        <span class="sched-info">Бокс</span>
-                        <span class="sched-trainer">Віталій Татарчук</span>
-                    </div>
-                    <div class="schedule-item">
-                        <span class="sched-time">11:00</span>
-                        <span class="sched-info">Кікбоксинг юн.</span>
-                        <span class="sched-trainer">Ігор Кавиршин</span>
-                    </div>
-                    <div class="schedule-item">
-                        <span class="sched-time">12:30</span>
-                        <span class="sched-info">Кікбоксинг дор.</span>
-                        <span class="sched-trainer">Ігор Кавиршин</span>
-                    </div>
-                    <div class="schedule-item">
-                        <span class="sched-time">14:00</span>
-                        <span class="sched-info">ММА юніори</span>
-                        <span class="sched-trainer">Віталій Ярмак</span>
-                    </div>
-                    <div class="schedule-item">
-                        <span class="sched-time">17:00</span>
-                        <span class="sched-info">Тайський бокс</span>
-                        <span class="sched-trainer">Олександр Чурсін</span>
+                    <div class="schedule-day-box">
+                        <h4>ВТ / ЧТ / СБ</h4>
+                        <div class="schedule-item">
+                            <span class="sched-time">10:00</span>
+                            <span class="sched-info">Жіноча самооборона</span>
+                            <span class="sched-trainer">Марія</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span class="sched-time">16:00</span>
+                            <span class="sched-info">Кікбоксинг, діти + юніори</span>
+                            <span class="sched-trainer">Марія</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span class="sched-time">17:00</span>
+                            <span class="sched-info">Кікбоксинг, юніори / дорослі</span>
+                            <span class="sched-trainer">Артем Волянський</span>
+                        </div>
+                        <div class="schedule-item">
+                            <span class="sched-time">18:00</span>
+                            <span class="sched-info">Кікбоксинг</span>
+                            <span class="sched-trainer">Марія</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1274,13 +1586,13 @@
 
     <footer id="contacts">
         <div class="footer-content">
-            <h2>Boar <span>Fight Club</span></h2>
+            <h2><i class="fa-solid fa-tree winter-tree"></i> Boar <span>Fight Club</span> <i class="fa-solid fa-tree winter-tree"></i></h2>
             <p class="footer-desc">Приєднуйся до нашої команди, виховуй характер та ставай сильнішим разом із нами. Чекаємо на кожному тренуванні!</p>
             
             <div class="footer-info-grid">
                 <div class="footer-info-item">
-                    <h4>📍 Локація</h4>
-                    <p>м. Харків, вул. Георгія Тарасенка, стадіон «Металіст» (5 хв від метро)</p>
+                    <h4>📍 Локації залів</h4>
+                    <p>1. м. Харків, вул. Георгія Тарасенка, стадіон «Металіст» (5 хв від метро)<br>2. м. Харків, вул. Римарська 9 (5 хв від метро)</p>
                 </div>
                 <div class="footer-info-item">
                     <h4>📞 Зв'язок та запис</h4>
@@ -1301,10 +1613,64 @@
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; 2026 Boar Fight Club. Всі права захищені.</p>
+                <p>© 2026 Boar Fight Club. Всі права захищені.</p>
             </div>
         </div>
     </footer>
+
+    <script>
+        function switchHall(section, hall, btn) {
+            const container = document.getElementById(section);
+            container.querySelectorAll('.hall-tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            container.querySelectorAll('.hall-content').forEach(c => c.classList.remove('active'));
+            document.getElementById(section + '-' + hall).classList.add('active');
+        }
+
+        (function initLightSnow() {
+            const canvas = document.getElementById('snowCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            const flakes = Array.from({ length: 28 }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: 1.5 + Math.random() * 2.2,
+                vy: (0.5 + Math.random() * 0.9) * 1.35,
+                vx: ((Math.random() - 0.5) * 0.4) * 1.15
+            }));
+
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+                ctx.fillStyle = 'rgba(224, 244, 255, 0.72)';
+                ctx.beginPath();
+                for (let i = 0; i < flakes.length; i++) {
+                    const f = flakes[i];
+                    ctx.moveTo(f.x, f.y);
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    f.y += f.vy;
+                    f.x += f.vx;
+                    if (f.y > height) {
+                        f.y = -5;
+                        f.x = Math.random() * width;
+                    }
+                    if (f.x > width) f.x = 0;
+                    if (f.x < 0) f.x = width;
+                }
+                ctx.fill();
+                requestAnimationFrame(draw);
+            }
+
+            draw();
+        })();
+    </script>
 
 </body>
 </html>
