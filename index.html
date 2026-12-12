@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Boar Fight Club — Центр єдиноборств у Харкові</title>
     <link rel="icon" type="image/png" href="https://i.postimg.cc/Hs9dq4VM/Boar-Fight-Club-icon-(1).png">
-    <link rel="shortcut icon" type="image/png" href="https://i.postimg.cc/Hs9dq4VM/Boar-Fight-Club-icon-(1).png">
+    <link rel="shortcut" type="image/png" href="https://i.postimg.cc/Hs9dq4VM/Boar-Fight-Club-icon-(1).png">
     <link rel="apple-touch-icon" type="image/png" href="https://i.postimg.cc/Hs9dq4VM/Boar-Fight-Club-icon-(1).png">
     <link rel="canonical" href="https://boar-fight-club.com/">
     <meta property="og:site_name" content="Boar Fight Club — Центр єдиноборств у Харкові">
@@ -37,7 +37,8 @@
             --active-border: #38bdf8;
             --text-main: #ffffff;
             --text-muted: #b3c0d4;
-            --card-alpha: 1;
+            --bg-tint-left: rgba(56, 189, 248, 0.11);
+            --bg-tint-right: rgba(59, 130, 246, 0.09);
         }
 
         * {
@@ -57,6 +58,19 @@
             color: var(--text-main);
             line-height: 1.6;
             overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Лёгкий фоновый оттенок без влияния на FPS */
+        .bg-color-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse 55% 45% at 10% 8%, var(--bg-tint-left), transparent 70%),
+                radial-gradient(ellipse 55% 45% at 90% 10%, var(--bg-tint-right), transparent 70%);
+            transform: translateZ(0);
         }
 
         body.no-effects *,
@@ -76,21 +90,9 @@
             transform: none !important;
         }
 
-        body.no-decor .winter-decor {
+        body.no-decor .winter-decor,
+        body.no-decor .top-garland {
             display: none !important;
-        }
-
-        body.translucent-blocks .hero-feature-card,
-        body.translucent-blocks .about-text,
-        body.translucent-blocks .achievements-card,
-        body.translucent-blocks .direction-card,
-        body.translucent-blocks .trainer-profile-section,
-        body.translucent-blocks .price-card,
-        body.translucent-blocks .price-conditions,
-        body.translucent-blocks .schedule-standalone-card,
-        body.translucent-blocks .schedule-day-box,
-        body.translucent-blocks .footer-info-grid {
-            background-color: rgba(24, 32, 44, 0.56) !important;
         }
 
         .nowrap-icon {
@@ -110,6 +112,46 @@
             transform: translateZ(0);
         }
 
+        /* Гирлянда в стиле скриншота */
+        @keyframes garlandGlow {
+            0%, 100% { filter: brightness(0.84); }
+            50% { filter: brightness(1.22); }
+        }
+
+        .top-garland {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 36px;
+            pointer-events: none;
+            z-index: 1200;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            padding-top: 5px;
+            transform: translateZ(0);
+        }
+
+        .garland-bulb {
+            width: 11px;
+            height: 17px;
+            border-radius: 50% 50% 45% 45% / 62% 62% 35% 35%;
+            flex-shrink: 0;
+            animation: garlandGlow 2.8s ease-in-out infinite;
+        }
+
+        .garland-bulb:nth-child(2n) { animation-delay: 0.5s; }
+        .garland-bulb:nth-child(3n) { animation-delay: 1.1s; }
+        .garland-bulb:nth-child(4n) { animation-delay: 1.7s; }
+
+        .garland-bulb.b-red    { background: #ef4444; box-shadow: 0 4px 12px rgba(239, 68, 68, 0.78); }
+        .garland-bulb.b-blue   { background: #38bdf8; box-shadow: 0 4px 12px rgba(56, 189, 248, 0.78); }
+        .garland-bulb.b-gold   { background: #facc15; box-shadow: 0 4px 12px rgba(250, 204, 21, 0.78); }
+        .garland-bulb.b-purple { background: #c084fc; box-shadow: 0 4px 12px rgba(192, 132, 252, 0.78); }
+        .garland-bulb.b-green  { background: #22c55e; box-shadow: 0 4px 12px rgba(34, 197, 94, 0.78); }
+
         .winter-tree {
             color: #34d399;
         }
@@ -125,6 +167,8 @@
             letter-spacing: 0.5px;
             color: #dff2ff;
             line-height: 1.5;
+            position: relative;
+            z-index: 2;
         }
 
         .frost-banner i.fa-tree {
@@ -144,7 +188,7 @@
             top: 0;
             left: 0;
             width: 100%;
-            background: #101621;
+            background: rgba(16, 22, 33, 0.96);
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -189,7 +233,7 @@
         .header-right {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
         }
 
         nav {
@@ -199,10 +243,10 @@
             align-items: center;
         }
 
-        .about-nav-item {
+        .gear-nav-slot {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            margin-right: 18px;
         }
 
         nav a {
@@ -221,7 +265,7 @@
             transform: translateY(-2px);
         }
 
-        /* Стикер шестерёнки перед "Про клуб" */
+        /* Стикер шестерёнки левее "Про клуб" */
         .gear-sticker-btn {
             position: relative;
             width: 30px;
@@ -448,6 +492,8 @@
             align-items: center;
             text-align: center;
             padding: 75px 20px 60px;
+            position: relative;
+            z-index: 2;
         }
 
         .hero-badge {
@@ -577,6 +623,8 @@
             max-width: 1100px;
             margin: 0 auto;
             scroll-margin-top: 80px;
+            position: relative;
+            z-index: 2;
         }
 
         section.deferred-block {
@@ -1090,6 +1138,8 @@
             scroll-margin-top: 50px;
             content-visibility: auto;
             contain-intrinsic-size: auto 480px;
+            position: relative;
+            z-index: 2;
         }
 
         .footer-content {
@@ -1324,7 +1374,31 @@
 </head>
 <body>
 
+    <div class="bg-color-layer" aria-hidden="true"></div>
     <canvas class="snow-canvas" id="snowCanvas" aria-hidden="true"></canvas>
+
+    <div class="top-garland" id="topGarland" aria-hidden="true">
+        <span class="garland-bulb b-red"></span>
+        <span class="garland-bulb b-blue"></span>
+        <span class="garland-bulb b-gold"></span>
+        <span class="garland-bulb b-purple"></span>
+        <span class="garland-bulb b-green"></span>
+        <span class="garland-bulb b-red"></span>
+        <span class="garland-bulb b-blue"></span>
+        <span class="garland-bulb b-gold"></span>
+        <span class="garland-bulb b-purple"></span>
+        <span class="garland-bulb b-green"></span>
+        <span class="garland-bulb b-red"></span>
+        <span class="garland-bulb b-blue"></span>
+        <span class="garland-bulb b-gold"></span>
+        <span class="garland-bulb b-purple"></span>
+        <span class="garland-bulb b-green"></span>
+        <span class="garland-bulb b-red"></span>
+        <span class="garland-bulb b-blue"></span>
+        <span class="garland-bulb b-gold"></span>
+        <span class="garland-bulb b-purple"></span>
+        <span class="garland-bulb b-green"></span>
+    </div>
 
     <header>
         <div class="logo-container">
@@ -1333,12 +1407,12 @@
         </div>
         <div class="header-right">
             <nav>
-                <span class="about-nav-item">
+                <span class="gear-nav-slot">
                     <button type="button" class="gear-sticker-btn" id="openWinterSettings" title="Налаштування зими" aria-label="Налаштування зими">
                         <i class="fa-solid fa-gear"></i>
                     </button>
-                    <a href="#about">Про клуб</a>
                 </span>
+                <a href="#about">Про клуб</a>
                 <a href="#achievements">Досягнення</a>
                 <a href="#directions">Напрямки</a>
                 <a href="#trainers">Тренери</a>
@@ -1363,23 +1437,23 @@
 
             <span class="winter-section-label">Сніг</span>
             <div class="winter-row-3" id="snowLevelGroup">
-                <button type="button" class="winter-choice-btn" data-snow="off">Вимк</button>
+                <button type="button" class="winter-choice-btn" data-snow="off">Вимкнути</button>
                 <button type="button" class="winter-choice-btn active" data-snow="normal">Звичайний</button>
                 <button type="button" class="winter-choice-btn" data-snow="heavy">Сильний</button>
             </div>
 
-            <span class="winter-section-label">Колір</span>
-            <div class="winter-row-2" id="snowColorGroup">
-                <button type="button" class="winter-choice-btn" data-color="red">
+            <span class="winter-section-label">Колір фону</span>
+            <div class="winter-row-2" id="bgColorGroup">
+                <button type="button" class="winter-choice-btn" data-bg-color="red">
                     <span class="color-dot red"></span> Червоний
                 </button>
-                <button type="button" class="winter-choice-btn active" data-color="blue">
+                <button type="button" class="winter-choice-btn active" data-bg-color="blue">
                     <span class="color-dot blue"></span> Блакитний
                 </button>
-                <button type="button" class="winter-choice-btn" data-color="gold">
+                <button type="button" class="winter-choice-btn" data-bg-color="gold">
                     <span class="color-dot gold"></span> Золотий
                 </button>
-                <button type="button" class="winter-choice-btn" data-color="green">
+                <button type="button" class="winter-choice-btn" data-bg-color="green">
                     <span class="color-dot green"></span> Зелений
                 </button>
             </div>
@@ -1389,14 +1463,6 @@
                     <span class="winter-switch-label">Прикраси та гірлянда</span>
                     <label class="ios-switch">
                         <input type="checkbox" id="optDecor" checked>
-                        <span class="ios-slider"></span>
-                    </label>
-                </div>
-
-                <div class="winter-switch-item">
-                    <span class="winter-switch-label">Прозорі блоки</span>
-                    <label class="ios-switch">
-                        <input type="checkbox" id="optTranslucent">
                         <span class="ios-slider"></span>
                     </label>
                 </div>
@@ -2096,21 +2162,22 @@
     </footer>
 
     <script>
-        const WINTER_PREFS_KEY = 'bfc_winter_settings_v1';
+        const WINTER_PREFS_KEY = 'bfc_winter_settings_v3';
         const DEFAULT_WINTER_PREFS = {
             snow: 'normal',      // 'off' | 'normal' | 'heavy'
-            color: 'blue',       // 'red' | 'blue' | 'gold' | 'green'
+            bgColor: 'blue',     // 'red' | 'blue' | 'gold' | 'green'
             decor: true,
-            translucent: false,
             effects: true
         };
 
-        const SNOW_COLOR_MAP = {
-            red:   { flake: 'rgba(248, 113, 113, 0.85)', accent: '#ef4444' },
-            blue:  { flake: 'rgba(224, 244, 255, 0.80)', accent: '#38bdf8' },
-            gold:  { flake: 'rgba(251, 146, 60, 0.86)',  accent: '#f97316' },
-            green: { flake: 'rgba(74, 222, 128, 0.84)',  accent: '#4ade80' }
+        const BG_COLOR_MAP = {
+            red:   { left: 'rgba(239, 68, 68, 0.11)',  right: 'rgba(220, 38, 38, 0.09)',  accent: '#ef4444' },
+            blue:  { left: 'rgba(56, 189, 248, 0.11)', right: 'rgba(59, 130, 246, 0.09)', accent: '#38bdf8' },
+            gold:  { left: 'rgba(249, 115, 22, 0.11)', right: 'rgba(234, 179, 8, 0.09)',  accent: '#f97316' },
+            green: { left: 'rgba(74, 222, 128, 0.11)', right: 'rgba(34, 197, 94, 0.09)',  accent: '#4ade80' }
         };
+
+        const SNOW_FLAKE_COLOR = 'rgba(224, 244, 255, 0.80)';
 
         function loadWinterPrefs() {
             try {
@@ -2119,9 +2186,8 @@
                 const p = JSON.parse(raw);
                 return {
                     snow: ['off', 'normal', 'heavy'].includes(p.snow) ? p.snow : 'normal',
-                    color: ['red', 'blue', 'gold', 'green'].includes(p.color) ? p.color : 'blue',
+                    bgColor: ['red', 'blue', 'gold', 'green'].includes(p.bgColor) ? p.bgColor : 'blue',
                     decor: p.decor !== false,
-                    translucent: Boolean(p.translucent),
                     effects: p.effects !== false
                 };
             } catch (e) {
@@ -2139,26 +2205,25 @@
         let refreshSnowConfig = null;
 
         function applyWinterPrefsUI(prefs) {
-            const palette = SNOW_COLOR_MAP[prefs.color] || SNOW_COLOR_MAP.blue;
+            const palette = BG_COLOR_MAP[prefs.bgColor] || BG_COLOR_MAP.blue;
+            document.documentElement.style.setProperty('--bg-tint-left', palette.left);
+            document.documentElement.style.setProperty('--bg-tint-right', palette.right);
             document.documentElement.style.setProperty('--active-border', palette.accent);
 
             document.body.classList.toggle('no-decor', !prefs.decor);
-            document.body.classList.toggle('translucent-blocks', Boolean(prefs.translucent));
             document.body.classList.toggle('no-effects', !prefs.effects);
 
             document.querySelectorAll('#snowLevelGroup .winter-choice-btn').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.snow === prefs.snow);
             });
 
-            document.querySelectorAll('#snowColorGroup .winter-choice-btn').forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.color === prefs.color);
+            document.querySelectorAll('#bgColorGroup .winter-choice-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.bgColor === prefs.bgColor);
             });
 
             const decorEl = document.getElementById('optDecor');
-            const transEl = document.getElementById('optTranslucent');
             const effEl = document.getElementById('optEffects');
             if (decorEl) decorEl.checked = prefs.decor !== false;
-            if (transEl) transEl.checked = Boolean(prefs.translucent);
             if (effEl) effEl.checked = prefs.effects !== false;
         }
 
@@ -2176,7 +2241,6 @@
             const openMobile = document.getElementById('openWinterSettingsMobile');
             const closeBtn = document.getElementById('closeWinterSettings');
             const decorEl = document.getElementById('optDecor');
-            const transEl = document.getElementById('optTranslucent');
             const effEl = document.getElementById('optEffects');
 
             applyWinterPrefsUI(winterPrefs);
@@ -2216,26 +2280,17 @@
                 });
             });
 
-            document.querySelectorAll('#snowColorGroup .winter-choice-btn').forEach(btn => {
+            document.querySelectorAll('#bgColorGroup .winter-choice-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    winterPrefs.color = btn.dataset.color;
+                    winterPrefs.bgColor = btn.dataset.bgColor;
                     saveWinterPrefs(winterPrefs);
                     applyWinterPrefsUI(winterPrefs);
-                    if (typeof refreshSnowConfig === 'function') refreshSnowConfig();
                 });
             });
 
             if (decorEl) {
                 decorEl.addEventListener('change', () => {
                     winterPrefs.decor = decorEl.checked;
-                    saveWinterPrefs(winterPrefs);
-                    applyWinterPrefsUI(winterPrefs);
-                });
-            }
-
-            if (transEl) {
-                transEl.addEventListener('change', () => {
-                    winterPrefs.translucent = transEl.checked;
                     saveWinterPrefs(winterPrefs);
                     applyWinterPrefsUI(winterPrefs);
                 });
@@ -2259,7 +2314,6 @@
             let width = window.innerWidth;
             let height = window.innerHeight;
             let flakes = [];
-            let flakeColor = (SNOW_COLOR_MAP[winterPrefs.color] || SNOW_COLOR_MAP.blue).flake;
             let rafId = null;
             let sleepTimer = null;
             let resizeTimer = null;
@@ -2282,7 +2336,6 @@
             }
 
             function rebuildFlakes() {
-                flakeColor = (SNOW_COLOR_MAP[winterPrefs.color] || SNOW_COLOR_MAP.blue).flake;
                 const count = getTargetCount();
                 const speedScale = winterPrefs.snow === 'heavy' ? 1.25 : 1;
                 flakes = Array.from({ length: count }, () => ({
@@ -2322,7 +2375,7 @@
                 }
 
                 ctx.clearRect(0, 0, width, height);
-                ctx.fillStyle = flakeColor;
+                ctx.fillStyle = SNOW_FLAKE_COLOR;
                 ctx.beginPath();
 
                 for (let i = 0; i < flakes.length; i++) {
