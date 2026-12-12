@@ -20,6 +20,11 @@
     "inLanguage": "uk"
     }
     </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://i.postimg.cc" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -29,8 +34,10 @@
             --border-color: #2b384e;
             --accent-color: #ffffff;
             --ice-accent: #8fd3ff;
+            --active-border: #38bdf8;
             --text-main: #ffffff;
             --text-muted: #b3c0d4;
+            --card-alpha: 1;
         }
 
         * {
@@ -52,6 +59,40 @@
             overflow-x: hidden;
         }
 
+        body.no-effects *,
+        body.no-effects *::before,
+        body.no-effects *::after {
+            transition: none !important;
+            animation: none !important;
+        }
+
+        body.no-effects .hero-feature-card:hover,
+        body.no-effects .direction-card:hover,
+        body.no-effects .btn:hover,
+        body.no-effects .social-btn:hover,
+        body.no-effects .hall-tab-btn:hover,
+        body.no-effects nav a:hover,
+        body.no-effects .gear-sticker-btn:hover {
+            transform: none !important;
+        }
+
+        body.no-decor .winter-decor {
+            display: none !important;
+        }
+
+        body.translucent-blocks .hero-feature-card,
+        body.translucent-blocks .about-text,
+        body.translucent-blocks .achievements-card,
+        body.translucent-blocks .direction-card,
+        body.translucent-blocks .trainer-profile-section,
+        body.translucent-blocks .price-card,
+        body.translucent-blocks .price-conditions,
+        body.translucent-blocks .schedule-standalone-card,
+        body.translucent-blocks .schedule-day-box,
+        body.translucent-blocks .footer-info-grid {
+            background-color: rgba(24, 32, 44, 0.56) !important;
+        }
+
         .nowrap-icon {
             display: inline-flex;
             align-items: center;
@@ -66,6 +107,7 @@
             height: 100%;
             pointer-events: none;
             z-index: 9999;
+            transform: translateZ(0);
         }
 
         .winter-tree {
@@ -124,7 +166,7 @@
             border-radius: 50%;
             object-fit: cover;
             border: 2px solid #cbeaff;
-            background: #000;
+            background: #18202c;
             flex-shrink: 0;
         }
 
@@ -144,11 +186,23 @@
             color: var(--text-muted);
         }
 
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
         nav {
             display: flex;
             gap: 15px;
             flex-wrap: wrap;
             align-items: center;
+        }
+
+        .about-nav-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
 
         nav a {
@@ -163,13 +217,231 @@
         }
 
         nav a:hover {
-            color: var(--ice-accent);
+            color: var(--active-border);
             transform: translateY(-2px);
+        }
+
+        /* Стикер шестерёнки перед "Про клуб" */
+        .gear-sticker-btn {
+            position: relative;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #162030;
+            color: #e6f5ff;
+            border: 2px solid #ffffff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 13px;
+            transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .gear-sticker-btn:hover {
+            transform: scale(1.08) rotate(24deg);
+            border-color: var(--active-border);
+            background: #1d2b40;
+        }
+
+        .mobile-gear-btn {
+            display: none;
+        }
+
+        /* Модальное окно настроек зимы */
+        .winter-modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(6, 10, 16, 0.72);
+            z-index: 2500;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .winter-modal-backdrop.open {
+            display: flex;
+        }
+
+        .winter-modal {
+            width: 100%;
+            max-width: 380px;
+            background: #11161f;
+            border: 1px solid #263244;
+            border-radius: 14px;
+            padding: 18px 18px 20px;
+            color: #ffffff;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+            position: relative;
+            z-index: 2501;
+        }
+
+        .winter-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .winter-modal-title {
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: 0.2px;
+            color: #ffffff;
+        }
+
+        .winter-close-btn {
+            background: transparent;
+            border: none;
+            color: #9aa8bd;
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .winter-close-btn:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .winter-section-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #8b9bb4;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .winter-row-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .winter-row-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .winter-choice-btn {
+            background: #18202c;
+            color: #d6e1f0;
+            border: 1px solid #29364a;
+            border-radius: 9px;
+            padding: 9px 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .winter-choice-btn:hover {
+            border-color: #496082;
+            color: #ffffff;
+        }
+
+        .winter-choice-btn.active {
+            border-color: var(--active-border);
+            background: #152436;
+            color: #ffffff;
+        }
+
+        .color-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .color-dot.red { background: #ef4444; }
+        .color-dot.blue { background: #3b82f6; }
+        .color-dot.gold { background: #f97316; }
+        .color-dot.green { background: #4ade80; }
+
+        .winter-switches {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 4px;
+        }
+
+        .winter-switch-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 2px 0;
+        }
+
+        .winter-switch-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #e6eef8;
+        }
+
+        .ios-switch {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .ios-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .ios-slider {
+            position: absolute;
+            inset: 0;
+            background: #2c3749;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .ios-slider::before {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            left: 3px;
+            top: 3px;
+            background: #ffffff;
+            border-radius: 50%;
+            transition: transform 0.2s ease;
+        }
+
+        .ios-switch input:checked + .ios-slider {
+            background: var(--active-border);
+        }
+
+        .ios-switch input:checked + .ios-slider::before {
+            transform: translateX(20px);
         }
 
         .hero {
             min-height: 90vh;
-            background: linear-gradient(rgba(13, 19, 29, 0.78), rgba(14, 20, 31, 0.94)), url('https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            background: linear-gradient(rgba(13, 19, 29, 0.78), rgba(14, 20, 31, 0.94)), url('https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=1400&q=75') no-repeat center center/cover;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -250,7 +522,7 @@
 
         .btn-outline:hover {
             background: rgba(143, 211, 255, 0.16);
-            border-color: var(--ice-accent);
+            border-color: var(--active-border);
             color: #ffffff;
             transform: translateY(-2px);
         }
@@ -278,7 +550,7 @@
 
         .hero-feature-card:hover {
             transform: translateY(-3px);
-            border-color: var(--ice-accent);
+            border-color: var(--active-border);
         }
 
         .hero-feature-card h4 {
@@ -305,6 +577,11 @@
             max-width: 1100px;
             margin: 0 auto;
             scroll-margin-top: 80px;
+        }
+
+        section.deferred-block {
+            content-visibility: auto;
+            contain-intrinsic-size: auto 850px;
         }
 
         .section-title {
@@ -356,7 +633,7 @@
         }
 
         .hall-tab-btn:hover {
-            border-color: var(--ice-accent);
+            border-color: var(--active-border);
             color: #ffffff;
             transform: translateY(-2px);
         }
@@ -389,7 +666,7 @@
         }
 
         .about-photo-frame {
-            background: url('https://i.postimg.cc/fynN3QJW/channels4-profile.jpg') center/cover;
+            background: linear-gradient(90deg, #151d2a 25%, #1e293b 50%, #151d2a 75%), url('https://i.postimg.cc/fynN3QJW/channels4-profile.jpg') center/cover;
             height: 380px;
             border-radius: 8px;
             border: 1px solid var(--border-color);
@@ -504,7 +781,7 @@
 
         .direction-card:hover {
             transform: translateY(-4px);
-            border-color: var(--ice-accent);
+            border-color: var(--active-border);
             background: #1f293a;
         }
 
@@ -524,6 +801,8 @@
             padding: 40px;
             margin-bottom: 40px;
             scroll-margin-top: 100px;
+            content-visibility: auto;
+            contain-intrinsic-size: auto 460px;
         }
 
         .trainer-profile-grid {
@@ -536,6 +815,7 @@
         .trainer-big-img {
             width: 100%;
             height: 420px;
+            background: linear-gradient(90deg, #151d2a 25%, #1e293b 50%, #151d2a 75%);
             background-size: cover;
             background-position: center center;
             border-radius: 6px;
@@ -808,6 +1088,8 @@
             border-top: 1px solid var(--border-color);
             text-align: center;
             scroll-margin-top: 50px;
+            content-visibility: auto;
+            contain-intrinsic-size: auto 480px;
         }
 
         .footer-content {
@@ -1033,6 +1315,10 @@
             nav {
                 display: none;
             }
+
+            .mobile-gear-btn {
+                display: inline-flex;
+            }
         }
     </style>
 </head>
@@ -1042,27 +1328,97 @@
 
     <header>
         <div class="logo-container">
-            <img src="https://i.postimg.cc/7Z3hNXgL/photo-2026-09-21-12-42-53.jpg" alt="Boar Logo" class="logo-img">
-            <div class="logo">Boar <span>Fight Club</span> <i class="fa-solid fa-snowflake nowrap-icon" style="color:#8fd3ff; font-size:14px;"></i></div>
+            <img src="https://i.postimg.cc/7Z3hNXgL/photo-2026-09-21-12-42-53.jpg" alt="Boar Logo" class="logo-img" decoding="async">
+            <div class="logo">Boar <span>Fight Club</span> <i class="fa-solid fa-snowflake nowrap-icon winter-decor" style="color:#8fd3ff; font-size:14px;"></i></div>
         </div>
-        <nav>
-            <a href="#about">Про клуб</a>
-            <a href="#achievements">Досягнення</a>
-            <a href="#directions">Напрямки</a>
-            <a href="#trainers">Тренери</a>
-            <a href="#prices">Прайс</a>
-            <a href="#schedule">Розклад</a>
-            <a href="#contacts">Зв'язатися з нами</a>
-        </nav>
+        <div class="header-right">
+            <nav>
+                <span class="about-nav-item">
+                    <button type="button" class="gear-sticker-btn" id="openWinterSettings" title="Налаштування зими" aria-label="Налаштування зими">
+                        <i class="fa-solid fa-gear"></i>
+                    </button>
+                    <a href="#about">Про клуб</a>
+                </span>
+                <a href="#achievements">Досягнення</a>
+                <a href="#directions">Напрямки</a>
+                <a href="#trainers">Тренери</a>
+                <a href="#prices">Прайс</a>
+                <a href="#schedule">Розклад</a>
+                <a href="#contacts">Зв'язатися з нами</a>
+            </nav>
+            <button type="button" class="gear-sticker-btn mobile-gear-btn" id="openWinterSettingsMobile" title="Налаштування зими" aria-label="Налаштування зими">
+                <i class="fa-solid fa-gear"></i>
+            </button>
+        </div>
     </header>
 
+    <div class="winter-modal-backdrop" id="winterSettingsModal" aria-hidden="true">
+        <div class="winter-modal" role="dialog" aria-modal="true" aria-labelledby="winterModalTitle">
+            <div class="winter-modal-header">
+                <h3 class="winter-modal-title" id="winterModalTitle">Налаштування зими</h3>
+                <button type="button" class="winter-close-btn" id="closeWinterSettings" aria-label="Закрити">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <span class="winter-section-label">Сніг</span>
+            <div class="winter-row-3" id="snowLevelGroup">
+                <button type="button" class="winter-choice-btn" data-snow="off">Вимк</button>
+                <button type="button" class="winter-choice-btn active" data-snow="normal">Звичайний</button>
+                <button type="button" class="winter-choice-btn" data-snow="heavy">Сильний</button>
+            </div>
+
+            <span class="winter-section-label">Колір</span>
+            <div class="winter-row-2" id="snowColorGroup">
+                <button type="button" class="winter-choice-btn" data-color="red">
+                    <span class="color-dot red"></span> Червоний
+                </button>
+                <button type="button" class="winter-choice-btn active" data-color="blue">
+                    <span class="color-dot blue"></span> Блакитний
+                </button>
+                <button type="button" class="winter-choice-btn" data-color="gold">
+                    <span class="color-dot gold"></span> Золотий
+                </button>
+                <button type="button" class="winter-choice-btn" data-color="green">
+                    <span class="color-dot green"></span> Зелений
+                </button>
+            </div>
+
+            <div class="winter-switches">
+                <div class="winter-switch-item">
+                    <span class="winter-switch-label">Прикраси та гірлянда</span>
+                    <label class="ios-switch">
+                        <input type="checkbox" id="optDecor" checked>
+                        <span class="ios-slider"></span>
+                    </label>
+                </div>
+
+                <div class="winter-switch-item">
+                    <span class="winter-switch-label">Прозорі блоки</span>
+                    <label class="ios-switch">
+                        <input type="checkbox" id="optTranslucent">
+                        <span class="ios-slider"></span>
+                    </label>
+                </div>
+
+                <div class="winter-switch-item">
+                    <span class="winter-switch-label">Анімації та ефекти</span>
+                    <label class="ios-switch">
+                        <input type="checkbox" id="optEffects" checked>
+                        <span class="ios-slider"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="frost-banner">
-        <i class="fa-solid fa-snowflake"></i>Зимовий сезон тренувань у Харкові • Теплі зали та сильний характер<i class="fa-solid fa-tree"></i>
+        <i class="fa-solid fa-snowflake winter-decor"></i>Зимовий сезон тренувань у Харкові • Теплі зали та сильний характер<i class="fa-solid fa-tree winter-decor"></i>
     </div>
 
     <section class="hero">
         <div class="hero-badge">
-            <i class="fa-solid fa-tree winter-tree"></i>Харків • Стадіон Металіст • Вул. Римарська, 9<i class="fa-solid fa-tree winter-tree"></i>
+            <i class="fa-solid fa-tree winter-tree winter-decor"></i>Харків • Стадіон Металіст • Вул. Римарська, 9<i class="fa-solid fa-tree winter-tree winter-decor"></i>
         </div>
         <h1>Територія сильних характером у <span>Boar Fight Club</span></h1>
         <p>Професійний клуб єдиноборств у Харкові. Розвивай фізичну силу, стійкість та техніку під керівництвом досвідчених наставників у двох локаціях міста.</p>
@@ -1075,25 +1431,25 @@
 
         <div class="hero-features">
             <div class="hero-feature-card">
-                <h4><i class="fa-solid fa-snowflake" style="color:#8fd3ff;"></i> Профі-тренери <i class="fa-solid fa-snowflake" style="color:#8fd3ff;"></i></h4>
+                <h4><i class="fa-solid fa-snowflake winter-decor" style="color:#8fd3ff;"></i> Профі-тренери <i class="fa-solid fa-snowflake winter-decor" style="color:#8fd3ff;"></i></h4>
                 <p>Титуловані спортсмени та діючі бійці з великим досвідом.</p>
             </div>
             <div class="hero-feature-card">
-                <h4><i class="fa-solid fa-tree winter-tree"></i> Для всіх рівнів <i class="fa-solid fa-tree winter-tree"></i></h4>
+                <h4><i class="fa-solid fa-tree winter-tree winter-decor"></i> Для всіх рівнів <i class="fa-solid fa-tree winter-tree winter-decor"></i></h4>
                 <p>Програми для новачків з нуля, аматорів та професіоналів.</p>
             </div>
             <div class="hero-feature-card">
-                <h4><i class="fa-solid fa-snowflake" style="color:#8fd3ff;"></i> Дві локації <i class="fa-solid fa-snowflake" style="color:#8fd3ff;"></i></h4>
+                <h4><i class="fa-solid fa-snowflake winter-decor" style="color:#8fd3ff;"></i> Дві локації <i class="fa-solid fa-snowflake winter-decor" style="color:#8fd3ff;"></i></h4>
                 <p>Зручні зали на стадіоні «Металіст» та у центрі міста на вул. Римарській, 9.</p>
             </div>
         </div>
     </section>
 
-    <section id="about">
+    <section id="about" class="deferred-block">
         <h2 class="section-title">
-            <i class="fa-solid fa-tree winter-tree nowrap-icon"></i>
+            <i class="fa-solid fa-tree winter-tree nowrap-icon winter-decor"></i>
             <span class="title-text">Про наш <span>клуб</span></span>
-            <i class="fa-solid fa-tree winter-tree nowrap-icon"></i>
+            <i class="fa-solid fa-tree winter-tree nowrap-icon winter-decor"></i>
         </h2>
         <div class="about-grid">
             <div class="about-text">
@@ -1105,11 +1461,11 @@
         </div>
     </section>
 
-    <section id="achievements" style="background: #141a24;">
+    <section id="achievements" class="deferred-block" style="background: #141a24;">
         <h2 class="section-title">
-            <i class="fa-solid fa-snowflake nowrap-icon" style="color:#8fd3ff; font-size:26px;"></i>
+            <i class="fa-solid fa-snowflake nowrap-icon winter-decor" style="color:#8fd3ff; font-size:26px;"></i>
             <span class="title-text">Наші <span>досягнення</span></span>
-            <i class="fa-solid fa-snowflake nowrap-icon" style="color:#8fd3ff; font-size:26px;"></i>
+            <i class="fa-solid fa-snowflake nowrap-icon winter-decor" style="color:#8fd3ff; font-size:26px;"></i>
         </h2>
 
         <div class="achievements-card">
@@ -1159,11 +1515,11 @@
         </div>
     </section>
 
-    <section id="directions">
+    <section id="directions" class="deferred-block">
         <h2 class="section-title">
-            <i class="fa-solid fa-tree winter-tree nowrap-icon"></i>
+            <i class="fa-solid fa-tree winter-tree nowrap-icon winter-decor"></i>
             <span class="title-text">Наші <span>напрямки</span></span>
-            <i class="fa-solid fa-tree winter-tree nowrap-icon"></i>
+            <i class="fa-solid fa-tree winter-tree nowrap-icon winter-decor"></i>
         </h2>
         <p style="text-align: center; color: var(--text-muted); margin-top: -30px; margin-bottom: 40px; font-size: 14px;">Оберіть напрямок, щоб плавно перейти до профільних тренерів:</p>
         
@@ -1195,11 +1551,11 @@
         </div>
     </section>
 
-    <section id="trainers" style="background: #141a24;">
+    <section id="trainers" class="deferred-block" style="background: #141a24;">
         <h2 class="section-title">
-            <i class="fa-solid fa-snowflake nowrap-icon" style="color:#8fd3ff; font-size:26px;"></i>
+            <i class="fa-solid fa-snowflake nowrap-icon winter-decor" style="color:#8fd3ff; font-size:26px;"></i>
             <span class="title-text">Наші <span>Тренери</span></span>
-            <i class="fa-solid fa-snowflake nowrap-icon" style="color:#8fd3ff; font-size:26px;"></i>
+            <i class="fa-solid fa-snowflake nowrap-icon winter-decor" style="color:#8fd3ff; font-size:26px;"></i>
         </h2>
 
         <div class="trainer-profile-section" id="trainer-igor">
@@ -1360,11 +1716,11 @@
 
     </section>
 
-    <section id="prices">
+    <section id="prices" class="deferred-block">
         <h2 class="section-title">
-            <i class="fa-solid fa-tree winter-tree nowrap-icon"></i>
+            <i class="fa-solid fa-tree winter-tree nowrap-icon winter-decor"></i>
             <span class="title-text">Прайс <span>на послуги</span></span>
-            <i class="fa-solid fa-tree winter-tree nowrap-icon"></i>
+            <i class="fa-solid fa-tree winter-tree nowrap-icon winter-decor"></i>
         </h2>
         <p style="text-align: center; color: var(--text-muted); margin-top: -30px; margin-bottom: 30px; font-size: 14px;">Оберіть локацію, щоб переглянути актуальну вартість абонементів та занять</p>
 
@@ -1495,11 +1851,11 @@
         </div>
     </section>
 
-    <section id="schedule" style="background: #141a24;">
+    <section id="schedule" class="deferred-block" style="background: #141a24;">
         <h2 class="section-title">
-            <i class="fa-solid fa-snowflake nowrap-icon" style="color:#8fd3ff; font-size:26px;"></i>
+            <i class="fa-solid fa-snowflake nowrap-icon winter-decor" style="color:#8fd3ff; font-size:26px;"></i>
             <span class="title-text">Розклад <span>занять</span></span>
-            <i class="fa-solid fa-snowflake nowrap-icon" style="color:#8fd3ff; font-size:26px;"></i>
+            <i class="fa-solid fa-snowflake nowrap-icon winter-decor" style="color:#8fd3ff; font-size:26px;"></i>
         </h2>
         <p style="text-align: center; color: var(--text-muted); margin-top: -30px; margin-bottom: 30px; font-size: 14px;">Оберіть зал, щоб переглянути актуальний графік групових тренувань</p>
 
@@ -1704,9 +2060,9 @@
     <footer id="contacts">
         <div class="footer-content">
             <h2>
-                <i class="fa-solid fa-tree winter-tree nowrap-icon"></i>
+                <i class="fa-solid fa-tree winter-tree nowrap-icon winter-decor"></i>
                 <span class="title-text">Boar <span>Fight Club</span></span>
-                <i class="fa-solid fa-tree winter-tree nowrap-icon"></i>
+                <i class="fa-solid fa-tree winter-tree nowrap-icon winter-decor"></i>
             </h2>
             <p class="footer-desc">Приєднуйся до нашої команди, виховуй характер та ставай сильнішим разом із нами. Чекаємо на кожному тренуванні!</p>
             
@@ -1740,6 +2096,72 @@
     </footer>
 
     <script>
+        const WINTER_PREFS_KEY = 'bfc_winter_settings_v1';
+        const DEFAULT_WINTER_PREFS = {
+            snow: 'normal',      // 'off' | 'normal' | 'heavy'
+            color: 'blue',       // 'red' | 'blue' | 'gold' | 'green'
+            decor: true,
+            translucent: false,
+            effects: true
+        };
+
+        const SNOW_COLOR_MAP = {
+            red:   { flake: 'rgba(248, 113, 113, 0.85)', accent: '#ef4444' },
+            blue:  { flake: 'rgba(224, 244, 255, 0.80)', accent: '#38bdf8' },
+            gold:  { flake: 'rgba(251, 146, 60, 0.86)',  accent: '#f97316' },
+            green: { flake: 'rgba(74, 222, 128, 0.84)',  accent: '#4ade80' }
+        };
+
+        function loadWinterPrefs() {
+            try {
+                const raw = localStorage.getItem(WINTER_PREFS_KEY);
+                if (!raw) return { ...DEFAULT_WINTER_PREFS };
+                const p = JSON.parse(raw);
+                return {
+                    snow: ['off', 'normal', 'heavy'].includes(p.snow) ? p.snow : 'normal',
+                    color: ['red', 'blue', 'gold', 'green'].includes(p.color) ? p.color : 'blue',
+                    decor: p.decor !== false,
+                    translucent: Boolean(p.translucent),
+                    effects: p.effects !== false
+                };
+            } catch (e) {
+                return { ...DEFAULT_WINTER_PREFS };
+            }
+        }
+
+        function saveWinterPrefs(prefs) {
+            try {
+                localStorage.setItem(WINTER_PREFS_KEY, JSON.stringify(prefs));
+            } catch (e) {}
+        }
+
+        let winterPrefs = loadWinterPrefs();
+        let refreshSnowConfig = null;
+
+        function applyWinterPrefsUI(prefs) {
+            const palette = SNOW_COLOR_MAP[prefs.color] || SNOW_COLOR_MAP.blue;
+            document.documentElement.style.setProperty('--active-border', palette.accent);
+
+            document.body.classList.toggle('no-decor', !prefs.decor);
+            document.body.classList.toggle('translucent-blocks', Boolean(prefs.translucent));
+            document.body.classList.toggle('no-effects', !prefs.effects);
+
+            document.querySelectorAll('#snowLevelGroup .winter-choice-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.snow === prefs.snow);
+            });
+
+            document.querySelectorAll('#snowColorGroup .winter-choice-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.color === prefs.color);
+            });
+
+            const decorEl = document.getElementById('optDecor');
+            const transEl = document.getElementById('optTranslucent');
+            const effEl = document.getElementById('optEffects');
+            if (decorEl) decorEl.checked = prefs.decor !== false;
+            if (transEl) transEl.checked = Boolean(prefs.translucent);
+            if (effEl) effEl.checked = prefs.effects !== false;
+        }
+
         function switchHall(section, hall, btn) {
             const container = document.getElementById(section);
             container.querySelectorAll('.hall-tab-btn').forEach(b => b.classList.remove('active'));
@@ -1748,48 +2170,186 @@
             document.getElementById(section + '-' + hall).classList.add('active');
         }
 
-        (function initLightSnow() {
-            const canvas = document.getElementById('snowCanvas');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            let width = canvas.width = window.innerWidth;
-            let height = canvas.height = window.innerHeight;
+        (function initWinterSettingsModal() {
+            const modal = document.getElementById('winterSettingsModal');
+            const openDesktop = document.getElementById('openWinterSettings');
+            const openMobile = document.getElementById('openWinterSettingsMobile');
+            const closeBtn = document.getElementById('closeWinterSettings');
+            const decorEl = document.getElementById('optDecor');
+            const transEl = document.getElementById('optTranslucent');
+            const effEl = document.getElementById('optEffects');
 
-            window.addEventListener('resize', () => {
-                width = canvas.width = window.innerWidth;
-                height = canvas.height = window.innerHeight;
+            applyWinterPrefsUI(winterPrefs);
+
+            function openModal() {
+                if (!modal) return;
+                modal.classList.add('open');
+                modal.setAttribute('aria-hidden', 'false');
+            }
+
+            function closeModal() {
+                if (!modal) return;
+                modal.classList.remove('open');
+                modal.setAttribute('aria-hidden', 'true');
+            }
+
+            if (openDesktop) openDesktop.addEventListener('click', openModal);
+            if (openMobile) openMobile.addEventListener('click', openModal);
+            if (closeBtn) closeBtn.addEventListener('click', closeModal);
+
+            if (modal) {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) closeModal();
+                });
+            }
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeModal();
             });
 
-            const flakes = Array.from({ length: 28 }, () => ({
-                x: Math.random() * width,
-                y: Math.random() * height,
-                r: 1.5 + Math.random() * 2.2,
-                vy: (0.5 + Math.random() * 0.9) * 1.35,
-                vx: ((Math.random() - 0.5) * 0.4) * 1.15
-            }));
+            document.querySelectorAll('#snowLevelGroup .winter-choice-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    winterPrefs.snow = btn.dataset.snow;
+                    saveWinterPrefs(winterPrefs);
+                    applyWinterPrefsUI(winterPrefs);
+                    if (typeof refreshSnowConfig === 'function') refreshSnowConfig();
+                });
+            });
 
-            function draw() {
+            document.querySelectorAll('#snowColorGroup .winter-choice-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    winterPrefs.color = btn.dataset.color;
+                    saveWinterPrefs(winterPrefs);
+                    applyWinterPrefsUI(winterPrefs);
+                    if (typeof refreshSnowConfig === 'function') refreshSnowConfig();
+                });
+            });
+
+            if (decorEl) {
+                decorEl.addEventListener('change', () => {
+                    winterPrefs.decor = decorEl.checked;
+                    saveWinterPrefs(winterPrefs);
+                    applyWinterPrefsUI(winterPrefs);
+                });
+            }
+
+            if (transEl) {
+                transEl.addEventListener('change', () => {
+                    winterPrefs.translucent = transEl.checked;
+                    saveWinterPrefs(winterPrefs);
+                    applyWinterPrefsUI(winterPrefs);
+                });
+            }
+
+            if (effEl) {
+                effEl.addEventListener('change', () => {
+                    winterPrefs.effects = effEl.checked;
+                    saveWinterPrefs(winterPrefs);
+                    applyWinterPrefsUI(winterPrefs);
+                });
+            }
+        })();
+
+        (function initFastSnow() {
+            const canvas = document.getElementById('snowCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d', { alpha: true });
+
+            const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+            let flakes = [];
+            let flakeColor = (SNOW_COLOR_MAP[winterPrefs.color] || SNOW_COLOR_MAP.blue).flake;
+            let rafId = null;
+            let sleepTimer = null;
+            let resizeTimer = null;
+
+            function applyCanvasSize() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            function getTargetCount() {
+                if (winterPrefs.snow === 'off') return 0;
+                const isMobile = width < 768;
+                if (winterPrefs.snow === 'heavy') {
+                    return isMobile ? 38 : 75;
+                }
+                return isMobile ? 14 : 28;
+            }
+
+            function rebuildFlakes() {
+                flakeColor = (SNOW_COLOR_MAP[winterPrefs.color] || SNOW_COLOR_MAP.blue).flake;
+                const count = getTargetCount();
+                const speedScale = winterPrefs.snow === 'heavy' ? 1.25 : 1;
+                flakes = Array.from({ length: count }, () => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: 1.4 + Math.random() * 2.1,
+                    vy: (0.55 + Math.random() * 0.85) * 1.25 * speedScale,
+                    vx: ((Math.random() - 0.5) * 0.38) * 1.1 * speedScale
+                }));
                 ctx.clearRect(0, 0, width, height);
-                ctx.fillStyle = 'rgba(224, 244, 255, 0.72)';
+            }
+
+            refreshSnowConfig = rebuildFlakes;
+            applyCanvasSize();
+            rebuildFlakes();
+
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => {
+                    applyCanvasSize();
+                    rebuildFlakes();
+                }, 120);
+            }, { passive: true });
+
+            function step() {
+                rafId = null;
+                clearTimeout(sleepTimer);
+
+                if (document.hidden || winterPrefs.snow === 'off' || flakes.length === 0) {
+                    if (winterPrefs.snow === 'off' || flakes.length === 0) {
+                        ctx.clearRect(0, 0, width, height);
+                    }
+                    sleepTimer = setTimeout(() => {
+                        rafId = requestAnimationFrame(step);
+                    }, 300);
+                    return;
+                }
+
+                ctx.clearRect(0, 0, width, height);
+                ctx.fillStyle = flakeColor;
                 ctx.beginPath();
+
                 for (let i = 0; i < flakes.length; i++) {
                     const f = flakes[i];
-                    ctx.moveTo(f.x, f.y);
+                    ctx.moveTo(f.x + f.r, f.y);
                     ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
                     f.y += f.vy;
                     f.x += f.vx;
-                    if (f.y > height) {
+                    if (f.y > height + 5) {
                         f.y = -5;
                         f.x = Math.random() * width;
                     }
-                    if (f.x > width) f.x = 0;
-                    if (f.x < 0) f.x = width;
+                    if (f.x > width + 5) f.x = -5;
+                    if (f.x < -5) f.x = width + 5;
                 }
+
                 ctx.fill();
-                requestAnimationFrame(draw);
+                rafId = requestAnimationFrame(step);
             }
 
-            draw();
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden && !rafId) {
+                    rafId = requestAnimationFrame(step);
+                }
+            });
+
+            rafId = requestAnimationFrame(step);
         })();
     </script>
 
