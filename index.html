@@ -61,7 +61,6 @@
             position: relative;
         }
 
-        /* Лёгкий фоновый оттенок без влияния на FPS */
         .bg-color-layer {
             position: fixed;
             inset: 0;
@@ -91,7 +90,7 @@
         }
 
         body.no-decor .winter-decor,
-        body.no-decor .top-garland {
+        body.no-decor .garland-rope-wrap {
             display: none !important;
         }
 
@@ -112,45 +111,78 @@
             transform: translateZ(0);
         }
 
-        /* Гирлянда в стиле скриншота */
-        @keyframes garlandGlow {
-            0%, 100% { filter: brightness(0.84); }
+        /* Гирлянда на верёвке (волна вверх-вниз) */
+        @keyframes bulbSwing {
+            0%, 100% { transform: rotate(-3.5deg); }
+            50% { transform: rotate(3.5deg); }
+        }
+
+        @keyframes bulbPulse {
+            0%, 100% { filter: brightness(0.88); }
             50% { filter: brightness(1.22); }
         }
 
-        .top-garland {
+        .garland-rope-wrap {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
-            height: 36px;
+            height: 44px;
             pointer-events: none;
             z-index: 1200;
             overflow: hidden;
-            display: flex;
-            justify-content: space-around;
-            align-items: flex-start;
-            padding-top: 5px;
             transform: translateZ(0);
         }
 
-        .garland-bulb {
-            width: 11px;
-            height: 17px;
-            border-radius: 50% 50% 45% 45% / 62% 62% 35% 35%;
-            flex-shrink: 0;
-            animation: garlandGlow 2.8s ease-in-out infinite;
+        .garland-wire-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            display: block;
         }
 
-        .garland-bulb:nth-child(2n) { animation-delay: 0.5s; }
-        .garland-bulb:nth-child(3n) { animation-delay: 1.1s; }
-        .garland-bulb:nth-child(4n) { animation-delay: 1.7s; }
+        .garland-lamp {
+            position: absolute;
+            top: var(--top-y, 12px);
+            left: var(--left-x, 5%);
+            transform-origin: 50% 0%;
+            animation: bulbSwing 3.4s ease-in-out infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
 
-        .garland-bulb.b-red    { background: #ef4444; box-shadow: 0 4px 12px rgba(239, 68, 68, 0.78); }
-        .garland-bulb.b-blue   { background: #38bdf8; box-shadow: 0 4px 12px rgba(56, 189, 248, 0.78); }
-        .garland-bulb.b-gold   { background: #facc15; box-shadow: 0 4px 12px rgba(250, 204, 21, 0.78); }
-        .garland-bulb.b-purple { background: #c084fc; box-shadow: 0 4px 12px rgba(192, 132, 252, 0.78); }
-        .garland-bulb.b-green  { background: #22c55e; box-shadow: 0 4px 12px rgba(34, 197, 94, 0.78); }
+        .garland-lamp:nth-child(even) {
+            animation-delay: -1.6s;
+        }
+
+        .garland-cap {
+            width: 6px;
+            height: 5px;
+            background: #2b3444;
+            border-radius: 2px 2px 0 0;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .garland-glass {
+            width: 10px;
+            height: 14px;
+            border-radius: 45% 45% 52% 52% / 40% 40% 60% 60%;
+            margin-top: -1px;
+            animation: bulbPulse 2.6s ease-in-out infinite;
+        }
+
+        .garland-lamp:nth-child(3n) .garland-glass {
+            animation-delay: 0.9s;
+        }
+
+        .lamp-red    { background: #ef4444; box-shadow: 0 3px 10px rgba(239, 68, 68, 0.72); }
+        .lamp-blue   { background: #38bdf8; box-shadow: 0 3px 10px rgba(56, 189, 248, 0.72); }
+        .lamp-gold   { background: #facc15; box-shadow: 0 3px 10px rgba(250, 204, 21, 0.72); }
+        .lamp-purple { background: #c084fc; box-shadow: 0 3px 10px rgba(192, 132, 252, 0.72); }
+        .lamp-green  { background: #22c55e; box-shadow: 0 3px 10px rgba(34, 197, 94, 0.72); }
 
         .winter-tree {
             color: #34d399;
@@ -265,7 +297,6 @@
             transform: translateY(-2px);
         }
 
-        /* Стикер шестерёнки левее "Про клуб" */
         .gear-sticker-btn {
             position: relative;
             width: 30px;
@@ -294,7 +325,6 @@
             display: none;
         }
 
-        /* Модальное окно настроек зимы */
         .winter-modal-backdrop {
             display: none;
             position: fixed;
@@ -1377,27 +1407,10 @@
     <div class="bg-color-layer" aria-hidden="true"></div>
     <canvas class="snow-canvas" id="snowCanvas" aria-hidden="true"></canvas>
 
-    <div class="top-garland" id="topGarland" aria-hidden="true">
-        <span class="garland-bulb b-red"></span>
-        <span class="garland-bulb b-blue"></span>
-        <span class="garland-bulb b-gold"></span>
-        <span class="garland-bulb b-purple"></span>
-        <span class="garland-bulb b-green"></span>
-        <span class="garland-bulb b-red"></span>
-        <span class="garland-bulb b-blue"></span>
-        <span class="garland-bulb b-gold"></span>
-        <span class="garland-bulb b-purple"></span>
-        <span class="garland-bulb b-green"></span>
-        <span class="garland-bulb b-red"></span>
-        <span class="garland-bulb b-blue"></span>
-        <span class="garland-bulb b-gold"></span>
-        <span class="garland-bulb b-purple"></span>
-        <span class="garland-bulb b-green"></span>
-        <span class="garland-bulb b-red"></span>
-        <span class="garland-bulb b-blue"></span>
-        <span class="garland-bulb b-gold"></span>
-        <span class="garland-bulb b-purple"></span>
-        <span class="garland-bulb b-green"></span>
+    <!-- Гирлянда на провисающей верёвке (волна вниз-вверх) -->
+    <div class="garland-rope-wrap" id="garlandRopeWrap" aria-hidden="true">
+        <svg class="garland-wire-svg" id="garlandWireSvg" preserveAspectRatio="none"></svg>
+        <div id="garlandLampsContainer"></div>
     </div>
 
     <header>
@@ -2162,10 +2175,78 @@
     </footer>
 
     <script>
-        const WINTER_PREFS_KEY = 'bfc_winter_settings_v3';
+        (function buildRopeGarland() {
+            const svg = document.getElementById('garlandWireSvg');
+            const lampsBox = document.getElementById('garlandLampsContainer');
+            if (!svg || !lampsBox) return;
+
+            const colors = ['lamp-red', 'lamp-blue', 'lamp-gold', 'lamp-purple', 'lamp-green'];
+            let garlandTimer = null;
+
+            function renderGarland() {
+                const w = window.innerWidth;
+                const spanWidth = 110;
+                const segments = Math.max(4, Math.ceil(w / spanWidth));
+                const segW = w / segments;
+
+                const topBase = 2;
+                const sagDepth = 16;
+
+                let d = `M 0 ${topBase}`;
+                for (let i = 0; i < segments; i++) {
+                    const x0 = i * segW;
+                    const x1 = (i + 1) * segW;
+                    const cx = (x0 + x1) / 2;
+                    const cy = topBase + sagDepth * 1.45;
+                    d += ` Q ${cx} ${cy}, ${x1} ${topBase}`;
+                }
+
+                svg.setAttribute('viewBox', `0 0 ${w} 30`);
+                svg.innerHTML = `<path d="${d}" fill="none" stroke="rgba(180, 205, 235, 0.28)" stroke-width="1.6" />`;
+
+                const lampsPerSeg = 2;
+                const totalLamps = segments * lampsPerSeg;
+                const frag = document.createDocumentFragment();
+
+                for (let k = 0; k < totalLamps; k++) {
+                    const t = (k + 0.5) / totalLamps;
+                    const xPx = t * w;
+                    const segIndex = Math.min(segments - 1, Math.floor(t * segments));
+                    const localT = (xPx - segIndex * segW) / segW;
+                    const sagOffset = 4 * localT * (1 - localT) * sagDepth;
+                    const yPx = topBase + sagOffset;
+
+                    const lamp = document.createElement('div');
+                    lamp.className = 'garland-lamp';
+                    lamp.style.setProperty('--left-x', `${xPx - 5}px`);
+                    lamp.style.setProperty('--top-y', `${yPx - 1}px`);
+
+                    const cap = document.createElement('span');
+                    cap.className = 'garland-cap';
+
+                    const glass = document.createElement('span');
+                    glass.className = `garland-glass ${colors[k % colors.length]}`;
+
+                    lamp.appendChild(cap);
+                    lamp.appendChild(glass);
+                    frag.appendChild(lamp);
+                }
+
+                lampsBox.innerHTML = '';
+                lampsBox.appendChild(frag);
+            }
+
+            renderGarland();
+            window.addEventListener('resize', () => {
+                clearTimeout(garlandTimer);
+                garlandTimer = setTimeout(renderGarland, 140);
+            }, { passive: true });
+        })();
+
+        const WINTER_PREFS_KEY = 'bfc_winter_settings_v4';
         const DEFAULT_WINTER_PREFS = {
-            snow: 'normal',      // 'off' | 'normal' | 'heavy'
-            bgColor: 'blue',     // 'red' | 'blue' | 'gold' | 'green'
+            snow: 'normal',
+            bgColor: 'blue',
             decor: true,
             effects: true
         };
